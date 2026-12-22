@@ -45,7 +45,8 @@
 
 ## 文档
 
-- [README（中文完整手册）](https://github.com/mufei01/AD-BoardEdge-Generator/blob/main/README.md)
+- [README（项目简介）](https://github.com/mufei01/AD-BoardEdge-Generator/blob/main/README.md)
+- [docs/MANUAL.md（中文完整手册）](https://github.com/mufei01/AD-BoardEdge-Generator/blob/main/docs/MANUAL.md)
 - [README_EN](https://github.com/mufei01/AD-BoardEdge-Generator/blob/main/README_EN.md)
 - [项目介绍](https://github.com/mufei01/AD-BoardEdge-Generator/blob/main/PROJECT_INTRO.md)
 - [CHANGELOG](https://github.com/mufei01/AD-BoardEdge-Generator/blob/main/CHANGELOG.md)

@@ -25,4 +25,4 @@
 3. `File > Run Script...` → `BoardEdgeGenerator.js` → **`OpenBoardEdgeGenerator`**。
 4. 选择板边模式，填写板内尺寸和内边距，预览确认后点击“生成到 PCB”，自行保存并运行 DRC。
 
-完整参数、坐标公式和验证信息见 [README.md](README.md)。
+完整参数、坐标公式和验证信息见 [docs/MANUAL.md](docs/MANUAL.md)；英文手册见 [README_EN.md](README_EN.md)。

@@ -4,7 +4,7 @@
 [![Altium Designer](https://img.shields.io/badge/Altium%20Designer-16%2B-orange)](https://www.altium.com/)
 [![Tests](https://img.shields.io/badge/tests-28%20core%20%2B%206%20language-brightgreen)](docs/VERIFICATION.md)
 
-[Project intro (中文)](PROJECT_INTRO.md) · [中文说明](README.md) · [Changelog](CHANGELOG.md) · [Verification](docs/VERIFICATION.md) · [Releases](https://github.com/mufei01/AD-BoardEdge-Generator/releases)
+[Project intro (中文)](PROJECT_INTRO.md) · [中文简介](README.md) · [中文完整手册](docs/MANUAL.md) · [Changelog](CHANGELOG.md) · [Verification](docs/VERIFICATION.md) · [Releases](https://github.com/mufei01/AD-BoardEdge-Generator/releases)
 
 An Altium Designer 16+ script plug-in that adds **rounded breakaway process rails** around the current PCB/panel and places **two circular machine-positioning marks on every active rail**. Parameters are annotated live on the preview; the UI switches between Chinese and English.
 
@@ -14,7 +14,7 @@ An Altium Designer 16+ script plug-in that adds **rounded breakaway process rail
 
 ![Actual AD21 generated mark closeup](docs/screenshots/generated-mark-detail.png)
 
-> The dialog screenshot above is from an early version and only illustrates the mark style / preview colours (the current preview uses numbered marks + an inset table to avoid overlapping text). Chinese manual: [README.md](README.md).
+> The dialog screenshot above is from an early version and only illustrates the mark style / preview colours (the current preview uses numbered marks + an inset table to avoid overlapping text). Chinese manual: [docs/MANUAL.md](docs/MANUAL.md); Chinese intro: [README.md](README.md).
 
 ## Quick start
 
