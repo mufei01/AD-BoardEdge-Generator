@@ -10,9 +10,9 @@
 
 ## 功能介绍
 
-- **三种板边模式**：上下模式（上、下两条横向工艺边）、左右模式（左、右两条竖向工艺边）、上下左右模式（四条边，默认）。
+- **三种板边模式**：上下模式（上、下两条横向工艺边，**默认**）、左右模式（左、右两条竖向工艺边）、上下左右模式（四条边）。
 - **板内尺寸输入**：填写工艺边内侧的板内长度 / 宽度，外框自动加上启用的工艺边。
-- **每孔 X / Y 双向定位**：8 个定位点共 16 个独立内边距（左右 X / 上下 Y），可逐孔单独调整；默认可居中于工艺边。
+- **每孔 X / Y 双向定位**：8 个定位点共 16 个独立内边距（左右 X / 上下 Y），可逐孔单独调整。
 - **三层同心定位点**：Top Layer 铜点 + Top Solder 开窗 + Top Overlay 丝印环，不钻孔；定位点外径可调。
 - **真实圆角外框**：AD 的 BoardOutline 使用真实圆弧。
 - **可掰断边界线**：Mechanical 1 和 Keep-Out 两层绘制完整外框与工艺边内边界。
@@ -23,7 +23,10 @@
 
 ## 下载与使用
 
-从 [Releases](https://github.com/mufei01/AD-BoardEdge-Generator/releases/latest) 下载 `AD-BoardEdge-Generator-v1.5.0.zip`，或克隆本仓库。
+从 [Releases](https://github.com/mufei01/AD-BoardEdge-Generator/releases/latest) 下载 `AD-BoardEdge-Generator-v1.5.1.zip`，或克隆本仓库。
+
+首次打开插件时默认：**中文**界面、**上下模式**、板内 110 × 60 mm、圆角 R2、定位点外径 2 mm、上/下边宽 6 mm、左/右边宽 6 mm；16 个内边距默认为
+上边 5 / 3.5（左孔、右孔相同）、下边左孔 15 / 3.5、下边右孔 5 / 3.5、左边 3.5 / 5、右边 3.5 / 5、右下孔 3.5 / 15（X / Y）。
 
 1. 在 Altium Designer 中打开 `.PcbDoc` 并保持激活。
 2. `File > Open` 打开 `AD-BoardEdge-Generator.PrjScr`。
@@ -34,19 +37,19 @@
 
 | 模式 | 启用的工艺边 | 定位点 |
 |---|---|---:|
-| 上下模式 | 上、下两条横向工艺边 | 4 |
+| 上下模式（默认） | 上、下两条横向工艺边 | 4 |
 | 左右模式 | 左、右两条竖向工艺边 | 4 |
-| 上下左右模式（默认） | 四条边 | 8 |
+| 上下左右模式 | 四条边 | 8 |
 
 ## 更多文档
 
 - [docs/MANUAL.md](docs/MANUAL.md) — 完整参数、坐标公式、校验规则与开发说明
 - [README_EN.md](README_EN.md) — English manual
 - [PROJECT_INTRO.md](PROJECT_INTRO.md) — 简短项目介绍
-- [CHANGELOG.md](CHANGELOG.md) · [docs/VERIFICATION.md](docs/VERIFICATION.md) · [docs/RELEASE_NOTES_v1.5.0.md](docs/RELEASE_NOTES_v1.5.0.md)
+- [CHANGELOG.md](CHANGELOG.md) · [docs/VERIFICATION.md](docs/VERIFICATION.md) · [docs/RELEASE_NOTES_v1.5.1.md](docs/RELEASE_NOTES_v1.5.1.md)
 
 ## 兼容性
 
-目标版本 **Altium Designer 16+**；v1.3 已在 AD21.2.0.30 实机验证，v1.4 / v1.5 的新界面与尺寸语义由 Node 自动化测试和离线预览 mock 覆盖，尚未实机复测。
+目标版本 **Altium Designer 16+**；v1.3 已在 AD21.2.0.30 实机验证，v1.4 / v1.5.x 的新界面与尺寸语义由 Node 自动化测试和离线预览 mock 覆盖，尚未实机复测。
 
-当前版本 **1.5.0**。
+当前版本 **1.5.1**。

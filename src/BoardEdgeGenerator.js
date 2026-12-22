@@ -410,7 +410,7 @@ function beApplyLanguage() {
         f.btnLanguage.Caption = beT("languageSwitch");
 
         var modeIndex = f.cbEdgeMode.ItemIndex;
-        if (modeIndex < 0) { modeIndex = 2; }
+        if (modeIndex < 0) { modeIndex = 0; }
         f.cbEdgeMode.Items.Clear();
         f.cbEdgeMode.Items.Add(beT("modeTB"));
         f.cbEdgeMode.Items.Add(beT("modeLR"));
@@ -574,10 +574,13 @@ function beInitializeDialog() {
         if (info.padCount > 0 || info.edgeTrackCount > 0) {
             // The current outline already includes generated rails. Do not
             // expand it a second time when the dialog is reopened: the new
-            // inputs are the INNER board size, so subtract the default rails
-            // from the existing (outer) outline.
-            options.boardLength = info.width - 2 * options.lrRailWidth;
-            options.boardWidth = info.height - 2 * options.tbRailWidth;
+            // inputs are the INNER board size, so subtract the rails that the
+            // default mode enables from the existing (outer) outline.
+            var defaultFlags = BoardEdgeCore.modeFlags(options);
+            options.boardLength = info.width -
+                (defaultFlags.lrOn ? 2 * options.lrRailWidth : 0);
+            options.boardWidth = info.height -
+                (defaultFlags.tbOn ? 2 * options.tbRailWidth : 0);
             if (options.boardLength <= 0) { options.boardLength = info.width; }
             if (options.boardWidth <= 0) { options.boardWidth = info.height; }
         } else {

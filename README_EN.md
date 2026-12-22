@@ -32,9 +32,9 @@ The single **Edge layout** combo has three entries, in this order: **up/down mod
 
 | Choice | Active rails | Marks | Controls shown |
 |---|---|---:|---|
-| **Top/Bottom rails** (`上下模式`, `horizontal`) | **top + bottom horizontal rails**; holes arranged left/right | 4 | Top/Bottom rail width + X/Y insets for those 4 marks (8 fields; the along-rail distance is the top/bottom inset Y) |
+| **Top/Bottom rails** (`上下模式`, `horizontal`, **default**) | **top + bottom horizontal rails**; holes arranged left/right | 4 | Top/Bottom rail width + X/Y insets for those 4 marks (8 fields; the along-rail distance is the top/bottom inset Y) |
 | **Left/Right rails** (`左右模式`, `vertical`) | **left + right vertical rails**; holes arranged up/down | 4 | Left/Right rail width + X/Y insets for those 4 marks (8 fields; the along-rail distance is the left/right inset X) |
-| **All four sides** (`上下左右模式`, default) | all four rails | 8 | both rail widths + all 16 inset fields |
+| **All four sides** (`上下左右模式`) | all four rails | 8 | both rail widths + all 16 inset fields |
 
 A mode is determined by **which two sides have rails**: top/bottom = up/down mode, left/right = left/right mode. Inactive-side parameters are hidden and ignored (including range checks); switching modes preserves their entered values.
 
@@ -48,7 +48,9 @@ A mode is determined by **which two sides have rails**: top/bottom = up/down mod
 | 左右模式 (`vertical`) | `boardLength + 2 × lrRailWidth` | `boardWidth` |
 | 上下左右模式 (`all`) | `boardLength + 2 × lrRailWidth` | `boardWidth + 2 × tbRailWidth` |
 
-Example: inner 152.4 × 101.6 with 5 mm rails → all-four outer 162.4 × 111.6; left/right mode → outer 162.4 × 101.6; top/bottom mode → outer 152.4 × 111.6. Defaults 110 × 60 inner with default 5 mm four-side rails → outer 120 × 70.
+Example: inner 152.4 × 101.6 with 5 mm rails → all-four outer 162.4 × 111.6; left/right mode → outer 162.4 × 101.6; top/bottom mode → outer 152.4 × 111.6.
+
+First-use defaults: Chinese UI, **up/down mode**, inner 110 × 60, corner radius 2, mark diameter 2, top/bottom rail width 6, left/right rail width 6. Inset defaults (X / Y): top-left 5 / 3.5, top-right 5 / 3.5, bottom-left 15 / 3.5, bottom-right 5 / 3.5, left-top 3.5 / 5, left-bottom 3.5 / 5, right-top 3.5 / 5, right-bottom 3.5 / 15. Default outer frame in up/down mode is 110 × 72 (122 × 72 when all four sides are enabled).
 
 All inset values are measured from the **outer frame edge** (rails included), i.e. against `OW` / `OH`.
 
@@ -63,18 +65,18 @@ Every positioning mark has **two** independent inset fields:
 
 | Mark (rail) | X key (measured to) | Default | Y key (measured to) | Default |
 |---|---|---:|---|---:|
-| Top · left (top rail) | `topLeftInset` (left edge) | 8 | `topLeftYInset` (top edge) | 2.5 |
-| Top · right (top rail) | `topRightInset` (right edge) | 8 | `topRightYInset` (top edge) | 2.5 |
-| Bottom · left (bottom rail) | `bottomLeftInset` (left edge) | 8 | `bottomLeftYInset` (bottom edge) | 2.5 |
-| Bottom · right (bottom rail) | `bottomRightInset` (right edge) | 8 | `bottomRightYInset` (bottom edge) | 2.5 |
-| Left · top (left rail) | `leftTopXInset` (left edge) | 2.5 | `leftTopInset` (top edge) | 8 |
-| Left · bottom (left rail) | `leftBottomXInset` (left edge) | 2.5 | `leftBottomInset` (bottom edge) | 8 |
-| Right · top (right rail) | `rightTopXInset` (right edge) | 2.5 | `rightTopInset` (top edge) | 8 |
-| Right · bottom (right rail) | `rightBottomXInset` (right edge) | 2.5 | `rightBottomInset` (bottom edge) | 8 |
+| Top · left (top rail) | `topLeftInset` (left edge) | 5 | `topLeftYInset` (top edge) | 3.5 |
+| Top · right (top rail) | `topRightInset` (right edge) | 5 | `topRightYInset` (top edge) | 3.5 |
+| Bottom · left (bottom rail) | `bottomLeftInset` (left edge) | 15 | `bottomLeftYInset` (bottom edge) | 3.5 |
+| Bottom · right (bottom rail) | `bottomRightInset` (right edge) | 5 | `bottomRightYInset` (bottom edge) | 3.5 |
+| Left · top (left rail) | `leftTopXInset` (left edge) | 3.5 | `leftTopInset` (top edge) | 5 |
+| Left · bottom (left rail) | `leftBottomXInset` (left edge) | 3.5 | `leftBottomInset` (bottom edge) | 5 |
+| Right · top (right rail) | `rightTopXInset` (right edge) | 3.5 | `rightTopInset` (top edge) | 5 |
+| Right · bottom (right rail) | `rightBottomXInset` (right edge) | 3.5 | `rightBottomInset` (bottom edge) | 15 |
 
 - The eight historical `*Inset` keys are the **along-rail** insets (X for top/bottom-rail marks, Y for left/right-rail marks) and keep their v1.3 meaning, so old values remain valid.
 - The eight new keys are the **cross-rail** insets: `*YInset` is measured from the top/bottom edge, `*XInset` from the left/right edge.
-- Defaults: 8 mm along the rail; **half the applicable rail width** across the rail (5 mm rail → 2.5 mm, centred on the rail). When the API omits the new keys, the core derives them from the current `tbRailWidth / 2` / `lrRailWidth / 2`. The dialog fields hold explicit values, so after changing a rail width set the cross-rail insets to half of the new width if you want them re-centred.
+- Defaults are the fixed values in the table above (the first-use reference screenshot values); they are **not** auto-centred from the rail width any more. When the API omits fields the core uses `DEFAULT_OPTIONS`; the dialog fields hold explicit values, so after changing a rail width set the cross-rail insets to half of the new width if you want them centred.
 - A mark may be moved off its own rail: as long as its full circle still fits inside the outer outline and does not overlap another mark, generation is allowed and an amber "not fully inside its process rail" warning is shown.
 
 The preview uses a **numbered-mark + inset-table** layout instead of placing 16 dimension labels around the frame:
@@ -128,9 +130,9 @@ The resulting centres (relative to the outer bottom-left) are:
 | Inner board length (X) | `boardLength` | 110 | Clear board length between the left/right rails |
 | Inner board width (Y) | `boardWidth` | 60 | Clear board width between the top/bottom rails |
 | Corner radius | `cornerRadius` | 2 | 0 = square; limit is checked against the outer frame |
-| Edge layout | `edgeMode` | `all` | `horizontal` = top/bottom rails, `vertical` = left/right rails, `all` = `all` |
-| Top/Bottom rail width (each) | `tbRailWidth` | 5 | Width of each top/bottom rail (added to outer height only when those rails are active) |
-| Left/Right rail width (each) | `lrRailWidth` | 5 | Width of each left/right rail (added to outer width only when those rails are active) |
+| Edge layout | `edgeMode` | `horizontal` | `horizontal` = top/bottom rails (default), `vertical` = left/right rails, `all` = `all` |
+| Top/Bottom rail width (each) | `tbRailWidth` | 6 | Width of each top/bottom rail (added to outer height only when those rails are active) |
+| Left/Right rail width (each) | `lrRailWidth` | 6 | Width of each left/right rail (added to outer width only when those rails are active) |
 | Positioning mark outer diameter | `holeDiameter`* | 2 | Overall outer Ø of the yellow ring; two marks per active rail |
 
 \* Internal key kept for source compatibility; it now means overall mark outer diameter, not a drill diameter.
@@ -186,4 +188,4 @@ node tests/core.test.js
 node tests/language.test.js
 ```
 
-Version **1.5.0** · see [CHANGELOG.md](CHANGELOG.md) and the [v1.5.0 release notes](docs/RELEASE_NOTES_v1.5.0.md).
+Version **1.5.1** · see [CHANGELOG.md](CHANGELOG.md) and the [v1.5.1 release notes](docs/RELEASE_NOTES_v1.5.1.md).

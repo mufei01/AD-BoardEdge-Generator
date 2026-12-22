@@ -1,4 +1,4 @@
-# Verification record — v1.5.0
+# Verification record — v1.5.1
 
 Date: 2026-12-23 (Asia/Shanghai)
 
@@ -6,17 +6,17 @@ Date: 2026-12-23 (Asia/Shanghai)
 
 - Altium Designer **21.2.0.30**, Windows x64, installed at `E:\WorkTools\Altium\AD21`.
 - Node.js 24.22.1 for dependency-free logic tests; Python 3.14 for build helpers.
-- For v1.4/v1.5, the desktop Computer Use bridge did not grant access to the Altium
+- For v1.4–v1.5.1, the desktop Computer Use bridge did not grant access to the Altium
   process (`APP_ACCESS_TIMED_OUT` on the app consent request), so **no new native AD21
   run was performed for v1.4/v1.5**. The native checks at the end are the last live run,
   made for v1.3; the sections that are new are covered by Node + an offline VCL/DFM
   mock as stated.
 
-## Automated tests (Node) — v1.5
+## Automated tests (Node) — v1.5.1
 
 | Suite | Result | Coverage |
 |---|---|---|
-| `tests/core.test.js` | **28 / 28 pass** | defaults (inner 110×60 + 5 mm rails = outer 120×70), two marks per active rail, names/order, **上下模式 = horizontal = top/bottom rails**, **左右模式 = vertical = left/right rails**, all-three mode flags + `EDGE_MODES` combo order, **inner board size → outer frame for all modes** (rails added only on active sides), rail widths growing outer / centring holes, all 16 X/Y inset fields independently applied (8 distinct marks), cross-rail default = rail centre + explicit override, free placement off the rail warns but generates, hidden mode groups ignored, per-hole rounded-corner fit, actual centre-distance overlap (X/Y staggered marks allowed), outer diameters/warnings, invalid values incl. new inner-size messages, true-arc outline, full-chord boundary extension, helpers |
+| `tests/core.test.js` | **28 / 28 pass** | **first-use defaults: 上下模式 (`horizontal`), inner 110×60, both rails 6 mm, screenshot inset values → outer 110×72, 4 marks**; two marks per active rail, names/order, **上下模式 = horizontal = top/bottom rails**, **左右模式 = vertical = left/right rails**, all-three mode flags + `EDGE_MODES` combo order, **inner board size → outer frame for all modes** (rails added only on active sides), rail widths growing outer while explicit insets stay fixed, all 16 X/Y inset fields independently applied (8 distinct marks), omitted insets use the fixed 3.5 defaults (not rail-centred), explicit override, free placement off the rail warns but generates, hidden mode groups ignored, per-hole rounded-corner fit, actual centre-distance overlap (X/Y staggered marks allowed), outer diameters/warnings, invalid values incl. new inner-size messages, true-arc outline, full-chord boundary extension, helpers |
 | `tests/language.test.js` | **6 / 6 pass** | EN/ZH dictionary key parity (77 keys), ASCII-only generated language module, placeholder/fallback, Chinese validation for the new per-mark messages, number/ID preservation, number-format errors for all numeric fields (6 + 16 insets) |
 
 ```powershell
@@ -24,7 +24,7 @@ node tests/core.test.js
 node tests/language.test.js
 ```
 
-## Offline host / dialog smoke — v1.5
+## Offline host / dialog smoke — v1.5.1
 
 `src/BoardEdgeGenerator.js` and `src/BoardEdgeGenerator.dfm` were exercised in a Node `vm`
 with a mock VCL form built from the real DFM control list and a recording canvas
@@ -33,20 +33,28 @@ with a mock VCL form built from the real DFM control list and a recording canvas
 - `beStyleDialog`, `beApplyLanguage`, and `beInitializeDialog` run without exceptions.
 - Combo items after `beApplyLanguage` are `上下模式 | 左右模式 | 上下左右模式`; in English
   `Top/Bottom rails | Left/Right rails | All four sides`.
-- Default plan: inner 110×60, outer 120×70, 8 marks, 37 preview TextOut calls (heading,
-  outer/inner dimensions, rail widths, 8 numbered badges, table title + 8 table rows,
-  footer).
-- Mode cycling (default inner 110×60, 5 mm rails):
-  - `上下模式` (combo 0, `horizontal`): 4 marks, edges top/top/bottom/bottom, outer 110×70,
-    only Top/Bottom rail width + the TB group (`edtTopLeftYInset`, …) visible;
-  - `左右模式` (combo 1, `vertical`): 4 marks, edges right/right/left/left, outer 120×60,
-    only Left/Right rail width + the LR group (`edtLeftTopXInset`, …) visible;
-  - `上下左右模式` (combo 2): 8 marks, outer 120×70, both groups visible.
+- v1.5.1 first-use smoke: after `beApplyLanguage` + `beInitializeDialog` on a fresh mock,
+  `BE_LANG` is `zh`, combo items are `上下模式 | 左右模式 | 上下左右模式` with index **0**
+  (上下模式 / `horizontal`) selected. Fields populate exactly: TB rail **6.000**, LR rail
+  **6.000**, top-left X/Y **5.000/3.500**, top-right **5.000/3.500**, bottom-left
+  **15.000/3.500**, bottom-right **5.000/3.500**, left-top **3.500/5.000**, left-bottom
+  **3.500/5.000**, right-top **3.500/5.000**, right-bottom **3.500/15.000**.
+  Only the Top/Bottom rail width and the TB inset group are visible (`groupA=true`,
+  `groupB=false`).
+- Fresh/default plan: `ok=true`, mode `horizontal`, **4 marks**, outer **110×72**,
+  0 warnings, holes 1/top `(5, 68.5)`, 2/top `(105, 68.5)`, 3/bottom `(15, 3.5)`,
+  4/bottom `(105, 3.5)`. Preview emits 24 TextOut calls including
+  `板内长 110.00 mm` and `板内宽 60.00 mm`; text-box collision audit **0**.
+- Mode-switch logic (checked with the new defaults via core): `上下模式` (combo 0,
+  `horizontal`) 4 marks / outer 110×72; `左右模式` (combo 1, `vertical`) 4 marks / outer
+  122×60; `上下左右模式` (combo 2, `all`) 8 marks / outer 122×72. The mock control
+  visibility assertions from v1.5 still apply (TB group only for 上下, LR group only for
+  左右, both for all).
 - Screenshot-like case (inner 162.4×111.6, rail 6):
   - `上下模式`: only top/bottom rails → 4 marks on top/top/bottom/bottom, outer 162.4×123.6;
   - `左右模式`: only left/right rails → 4 marks on right/right/left/left, outer 174.4×111.6.
-- All mode inner 120×70 + 5 mm rails → outer 130×80, `BE_TOOL_001` at (8, 77.5).
-- **New preview layout (numbered badges + inset table).** Default all-four emits
+- v1.5 preview-layout smoke (with the v1.5 title-block values and custom values) remains
+  valid for the table/heading/dimension layout: default all-four emitted
   `板内长 110.00 mm`, `板内宽 60.00 mm`, `定位点内边距 - X 左右，Y 上下（mm）`, eight
   `上边·左孔    X 8.00    Y 2.50`-style rows, and the 8 badge digits next to the marks.
   A simple text-box collision audit over the recorded TextOut rectangles found
@@ -62,7 +70,8 @@ with a mock VCL form built from the real DFM control list and a recording canvas
   radius is in the heading (`圆角 R2.00`), diameter in the footer (`外径 2.00 mm`).
 - DFM sanity: 66 `object` / 66 `end` lines, unique `TabOrder` 0–22 inside `pnlSettings`;
   controls stay inside the 440 × 694 panel and the 1120 × 830 client area. Initial DFM
-  captions / defaults mirror the new inner-size labels (110.000 / 60.000) and combo order.
+  captions / defaults mirror the new inner-size labels (110.000 / 60.000), both rail
+  widths 6.000, combo `ItemIndex=0`, and all 16 screenshot inset defaults.
 - Schema 6 save field list is driven by `BoardEdgeCore.INSET_KEYS` (16 keys). The schema
   4/5 → 6 migration arithmetic was reviewed: old outer length/width are reduced by the
   rails that the old `edgeMode` enabled (schema 4 also fills the new cross-rail insets from

@@ -209,9 +209,9 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 238
       Height = 24
       Style = csDropDownList
-      ItemIndex = 2
+      ItemIndex = 0
       TabOrder = 3
-      Text = 'All four sides'
+      Text = 'Top/Bottom rails'
       OnChange = BoardEdgeFieldChange
       Items.Strings = (
         'Top/Bottom rails'
@@ -232,7 +232,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 84
       Height = 23
       TabOrder = 4
-      Text = '5.000'
+      Text = '6.000'
       OnChange = BoardEdgeFieldChange
     end
     object lblTBRailWidthUnit: TLabel
@@ -257,7 +257,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 84
       Height = 23
       TabOrder = 5
-      Text = '5.000'
+      Text = '6.000'
       OnChange = BoardEdgeFieldChange
     end
     object lblLRRailWidthUnit: TLabel
@@ -324,7 +324,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 6
-      Text = '8.000'
+      Text = '5.000'
       OnChange = BoardEdgeFieldChange
     end
     object edtTopLeftYInset: TEdit
@@ -333,7 +333,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 7
-      Text = '2.500'
+      Text = '3.500'
       OnChange = BoardEdgeFieldChange
     end
     object lblTopRightInset: TLabel
@@ -350,7 +350,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 8
-      Text = '8.000'
+      Text = '5.000'
       OnChange = BoardEdgeFieldChange
     end
     object edtTopRightYInset: TEdit
@@ -359,7 +359,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 9
-      Text = '2.500'
+      Text = '3.500'
       OnChange = BoardEdgeFieldChange
     end
     object lblBottomLeftInset: TLabel
@@ -376,7 +376,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 10
-      Text = '8.000'
+      Text = '15.000'
       OnChange = BoardEdgeFieldChange
     end
     object edtBottomLeftYInset: TEdit
@@ -385,7 +385,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 11
-      Text = '2.500'
+      Text = '3.500'
       OnChange = BoardEdgeFieldChange
     end
     object lblBottomRightInset: TLabel
@@ -402,7 +402,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 12
-      Text = '8.000'
+      Text = '5.000'
       OnChange = BoardEdgeFieldChange
     end
     object edtBottomRightYInset: TEdit
@@ -411,7 +411,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 13
-      Text = '2.500'
+      Text = '3.500'
       OnChange = BoardEdgeFieldChange
     end
     object lblLRInsetSection: TLabel
@@ -470,7 +470,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 14
-      Text = '2.500'
+      Text = '3.500'
       OnChange = BoardEdgeFieldChange
     end
     object edtLeftTopInset: TEdit
@@ -479,7 +479,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 15
-      Text = '8.000'
+      Text = '5.000'
       OnChange = BoardEdgeFieldChange
     end
     object lblLeftBottomInset: TLabel
@@ -496,7 +496,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 16
-      Text = '2.500'
+      Text = '3.500'
       OnChange = BoardEdgeFieldChange
     end
     object edtLeftBottomInset: TEdit
@@ -505,7 +505,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 17
-      Text = '8.000'
+      Text = '5.000'
       OnChange = BoardEdgeFieldChange
     end
     object lblRightTopInset: TLabel
@@ -522,7 +522,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 18
-      Text = '2.500'
+      Text = '3.500'
       OnChange = BoardEdgeFieldChange
     end
     object edtRightTopInset: TEdit
@@ -531,7 +531,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 19
-      Text = '8.000'
+      Text = '5.000'
       OnChange = BoardEdgeFieldChange
     end
     object lblRightBottomInset: TLabel
@@ -548,7 +548,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 20
-      Text = '2.500'
+      Text = '3.500'
       OnChange = BoardEdgeFieldChange
     end
     object edtRightBottomInset: TEdit
@@ -557,7 +557,7 @@ object frmBoardEdge: TfrmBoardEdge
       Width = 56
       Height = 23
       TabOrder = 21
-      Text = '8.000'
+      Text = '15.000'
       OnChange = BoardEdgeFieldChange
     end
     object lblHoleSection: TLabel

@@ -1,6 +1,6 @@
 {
   "name": "ad-boardedge-generator",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Altium Designer 16+ script plug-in for process rails and circular positioning marks with per-mark X/Y insets and annotated bilingual live preview",
   "scripts": {

@@ -45,24 +45,26 @@ test("Chinese core localizer translates the major validation and warning familie
     const samples = [
         core.buildPlan({ holeDiameter: 0 }).errors[0],
         core.buildPlan({ tbRailWidth: 0 }).errors[0],
-        core.buildPlan({ topLeftInset: 59.5, topRightInset: 59.5 }).errors[0],
+        core.buildPlan({ topLeftInset: 59.5, topRightInset: 49.5 }).errors[0],
         core.buildPlan({ topLeftInset: -1 }).errors[0],
         core.buildPlan({ topRightInset: 0 }).errors[0],
         core.buildPlan({ holeDiameter: 5.1, tbRailWidth: 5, lrRailWidth: 5 }).errors[0],
         core.buildPlan({ holeDiameter: 4.7, tbRailWidth: 5, lrRailWidth: 5 }).warnings[0],
         core.buildPlan({ topLeftYInset: 10 }).warnings[0],
-        core.buildPlan({ leftTopXInset: 0 }).errors[0],
+        core.buildPlan({ edgeMode: "vertical", leftTopXInset: 0 }).errors[0],
         core.buildPlan({ edgeMode: "diagonal" }).errors[0],
-        core.buildPlan({ cornerRadius: 40, boardLength: 120, boardWidth: 70 }).errors[0],
+        core.buildPlan({ cornerRadius: 50, boardLength: 120, boardWidth: 70 }).errors[0],
         core.buildPlan({ boardLength: 80, boardWidth: 60, cornerRadius: 5,
             tbRailWidth: 5, lrRailWidth: 5, edgeMode: "horizontal",
             holeDiameter: 4,
             topLeftInset: 2, topRightInset: 2, bottomLeftInset: 2, bottomRightInset: 2 }).errors[0],
         core.buildPlan({
-            boardLength: 30, boardWidth: 30, cornerRadius: 0,
+            boardLength: 30, boardWidth: 30, cornerRadius: 0, edgeMode: "all",
             tbRailWidth: 8, lrRailWidth: 8, holeDiameter: 4,
             topLeftInset: 4, topRightInset: 4, bottomLeftInset: 4, bottomRightInset: 4,
-            leftTopInset: 4, leftBottomInset: 4, rightTopInset: 4, rightBottomInset: 4
+            leftTopInset: 4, leftBottomInset: 4, rightTopInset: 4, rightBottomInset: 4,
+            topLeftYInset: 4, topRightYInset: 4, bottomLeftYInset: 4, bottomRightYInset: 4,
+            leftTopXInset: 4, leftBottomXInset: 4, rightTopXInset: 4, rightBottomXInset: 4
         }).errors[0]
     ];
     for (const sample of samples) {
@@ -76,10 +78,12 @@ test("Chinese core localizer translates the major validation and warning familie
 
 test("Chinese localizer preserves numbers and hole IDs", function () {
     const msg = core.buildPlan({
-        boardLength: 30, boardWidth: 30, cornerRadius: 0,
+        boardLength: 30, boardWidth: 30, cornerRadius: 0, edgeMode: "all",
         tbRailWidth: 8, lrRailWidth: 8, holeDiameter: 4,
         topLeftInset: 4, topRightInset: 4, bottomLeftInset: 4, bottomRightInset: 4,
-        leftTopInset: 4, leftBottomInset: 4, rightTopInset: 4, rightBottomInset: 4
+        leftTopInset: 4, leftBottomInset: 4, rightTopInset: 4, rightBottomInset: 4,
+        topLeftYInset: 4, topRightYInset: 4, bottomLeftYInset: 4, bottomRightYInset: 4,
+        leftTopXInset: 4, leftBottomXInset: 4, rightTopXInset: 4, rightBottomXInset: 4
     }).errors[0];
     const zh = lang.localizeCore(msg, "zh");
     const id = msg.match(/BE_TOOL_\d+/g);

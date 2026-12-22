@@ -100,25 +100,28 @@ var BoardEdgeCore = (function () {
     /*
      * boardLength / boardWidth are the INNER board clear sizes between the
      * rails (inner board length / inner board width). The rounded outer frame is the inner size
-     * plus the rails that are enabled on each side. Defaults 110 x 60 keep the
-     * old default outer footprint 120 x 70 with 5 mm rails.
+     * plus the rails that are enabled on each side. First-use defaults:
+     * 110 x 60 inner board, 6 mm top/bottom and left/right rails, up/down
+     * mode (edgeMode "horizontal") and the asymmetric inset values from the
+     * supplied reference screenshot. Default outer footprint in up/down mode
+     * is therefore 110 x 72.
      */
     var DEFAULT_OPTIONS = {
         boardLength: 110.0,
         boardWidth: 60.0,
         cornerRadius: 2.0,
-        tbRailWidth: 5.0,
-        lrRailWidth: 5.0,
-        edgeMode: "all",
+        tbRailWidth: 6.0,
+        lrRailWidth: 6.0,
+        edgeMode: "horizontal",
         holeDiameter: 2.0,
-        topLeftInset: 8.0, topRightInset: 8.0,
-        bottomLeftInset: 8.0, bottomRightInset: 8.0,
-        leftTopInset: 8.0, leftBottomInset: 8.0,
-        rightTopInset: 8.0, rightBottomInset: 8.0,
-        topLeftYInset: 2.5, topRightYInset: 2.5,
-        bottomLeftYInset: 2.5, bottomRightYInset: 2.5,
-        leftTopXInset: 2.5, leftBottomXInset: 2.5,
-        rightTopXInset: 2.5, rightBottomXInset: 2.5
+        topLeftInset: 5.0, topRightInset: 5.0,
+        bottomLeftInset: 15.0, bottomRightInset: 5.0,
+        leftTopInset: 5.0, leftBottomInset: 5.0,
+        rightTopInset: 5.0, rightBottomInset: 15.0,
+        topLeftYInset: 3.5, topRightYInset: 3.5,
+        bottomLeftYInset: 3.5, bottomRightYInset: 3.5,
+        leftTopXInset: 3.5, leftBottomXInset: 3.5,
+        rightTopXInset: 3.5, rightBottomXInset: 3.5
     };
     /*
      * Reference style proportions measured from the supplied AD pad picture:
@@ -197,23 +200,6 @@ var BoardEdgeCore = (function () {
         var d = defaultOptions();
         var errors = [];
         var out = defaultOptions();
-        /*
-         * When the perpendicular insets are not supplied, default them to the
-         * centre line of their rail (half the applicable rail width). The
-         * explicit perpendicular keys then override that centre line.
-         */
-        var tbWidthForDefault = parseFinite(raw.tbRailWidth);
-        if (isNaN(tbWidthForDefault) || tbWidthForDefault <= 0) {
-            tbWidthForDefault = d.tbRailWidth;
-        }
-        var lrWidthForDefault = parseFinite(raw.lrRailWidth);
-        if (isNaN(lrWidthForDefault) || lrWidthForDefault <= 0) {
-            lrWidthForDefault = d.lrRailWidth;
-        }
-        d.topLeftYInset = d.topRightYInset = tbWidthForDefault / 2;
-        d.bottomLeftYInset = d.bottomRightYInset = tbWidthForDefault / 2;
-        d.leftTopXInset = d.leftBottomXInset = lrWidthForDefault / 2;
-        d.rightTopXInset = d.rightBottomXInset = lrWidthForDefault / 2;
         var numberFields = [
             ["boardLength", "Inner board length"],
             ["boardWidth", "Inner board width"],
@@ -1415,7 +1401,7 @@ function beApplyLanguage() {
         f.btnLanguage.Caption = beT("languageSwitch");
 
         var modeIndex = f.cbEdgeMode.ItemIndex;
-        if (modeIndex < 0) { modeIndex = 2; }
+        if (modeIndex < 0) { modeIndex = 0; }
         f.cbEdgeMode.Items.Clear();
         f.cbEdgeMode.Items.Add(beT("modeTB"));
         f.cbEdgeMode.Items.Add(beT("modeLR"));
@@ -1579,10 +1565,13 @@ function beInitializeDialog() {
         if (info.padCount > 0 || info.edgeTrackCount > 0) {
             // The current outline already includes generated rails. Do not
             // expand it a second time when the dialog is reopened: the new
-            // inputs are the INNER board size, so subtract the default rails
-            // from the existing (outer) outline.
-            options.boardLength = info.width - 2 * options.lrRailWidth;
-            options.boardWidth = info.height - 2 * options.tbRailWidth;
+            // inputs are the INNER board size, so subtract the rails that the
+            // default mode enables from the existing (outer) outline.
+            var defaultFlags = BoardEdgeCore.modeFlags(options);
+            options.boardLength = info.width -
+                (defaultFlags.lrOn ? 2 * options.lrRailWidth : 0);
+            options.boardWidth = info.height -
+                (defaultFlags.tbOn ? 2 * options.tbRailWidth : 0);
             if (options.boardLength <= 0) { options.boardLength = info.width; }
             if (options.boardWidth <= 0) { options.boardWidth = info.height; }
         } else {

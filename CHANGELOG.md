@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.1 — 2026-12-23
+
+### Changed
+
+- **First-use defaults updated to the supplied screenshot values.**
+  - Default UI language remains **中文** (fresh install; switching still persists per user).
+  - Default edge layout is now **上下模式** (`edgeMode: "horizontal"`, combo index 0, top/bottom rails) instead of `all`.
+  - Default rail widths: **Top/Bottom 6 mm** and **Left/Right 6 mm**.
+  - Default hole insets (X left/right, Y top/bottom): top-left **5 / 3.5**, top-right **5 / 3.5**, bottom-left **15 / 3.5**, bottom-right **5 / 3.5**, left-top **3.5 / 5**, left-bottom **3.5 / 5**, right-top **3.5 / 5**, right-bottom **3.5 / 15** (mm).
+  - Defaults that are unchanged: inner board 110 × 60, corner radius 2, positioning-mark outer diameter 2.
+  - With these defaults the first-run plan is 4 marks (top/top/bottom/bottom), outer **110 × 72** mm.
+- Omitted inset fields now always fall back to the fixed `DEFAULT_OPTIONS` values above; the old auto "half the rail width / centred" fallback was removed. Changing a rail width no longer moves holes automatically — set the X/Y insets explicitly if re-centring is desired.
+- The dialog DFM defaults and `ItemIndex` now mirror the first-use defaults (both rail edits 6.000, all 16 inset edits, combo at 上下模式).
+- Default-mode-aware fallback when reopening an already-generated board without saved settings subtracts only the rails enabled by the default mode.
+- Node suite updated for the new defaults (28 core + 6 language checks still pass); docs updated.
+
 ## 1.5.0 — 2026-12-23
 
 ### Changed
