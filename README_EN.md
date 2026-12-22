@@ -2,7 +2,7 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/mufei01/AD-BoardEdge-Generator?color=0d7464&label=release)](https://github.com/mufei01/AD-BoardEdge-Generator/releases/latest)
 [![Altium Designer](https://img.shields.io/badge/Altium%20Designer-16%2B-orange)](https://www.altium.com/)
-[![Tests](https://img.shields.io/badge/tests-28%20core%20%2B%206%20language-brightgreen)](docs/VERIFICATION.md)
+[![Tests](https://img.shields.io/badge/tests-44%20passing-brightgreen)](docs/VERIFICATION.md)
 
 [Project intro (中文)](PROJECT_INTRO.md) · [中文简介](README.md) · [中文完整手册](docs/MANUAL.md) · [Changelog](CHANGELOG.md) · [Verification](docs/VERIFICATION.md) · [Releases](https://github.com/mufei01/AD-BoardEdge-Generator/releases)
 
@@ -84,6 +84,7 @@ The preview uses a **numbered-mark + inset-table** layout instead of placing 16 
 - outside the frame, dimension lines show the **outer length / outer width**, with the outer size and corner radius in the heading; small labels show the top/bottom and left/right rail widths;
 - inside the frame, green dimension lines show the **inner board length / inner board width** (`INNER L 152.40 mm`, `INNER W 101.60 mm`);
 - every active mark gets a circular number **1–8**; the **MARK INSETS** table below the drawing lists each mark's `X` (left/right inset) and `Y` (top/bottom inset) on its own row, so values never collide;
+- **click any table row, numbered badge or mark to zoom in.** The preview switches to a local zoom anchored on the nearest outer-frame edges, dimensions the selected mark's X / Y insets in place, and shows a parameter card (name, X / Y insets, outer diameter, centre coordinates, rail and rail width). Any click outside the zoomed mark / parameter card — or on the header — restores the global preview. While zoomed, edits on the left refresh the zoom and its dimensions live; an invalid interim value falls back to the normal "not ready" view and restores the zoom when the value becomes valid again.
 - the grey dashed rectangle shows the current outline before the change.
 
 The numbers match `BE_TOOL_001..008` and the table rows. Fixed order: top · left, top · right, right · top, right · bottom, bottom · left, bottom · right, left · top, left · bottom (only active rails are numbered, consecutively).
@@ -176,7 +177,7 @@ It does not drill holes, cut routing slots, auto-save, run DRC, or output Gerber
 ## Compatibility and tests
 
 - Target **AD16+**; uses legacy JScript/VCL/PCB APIs. Live-verified on **AD21.2.0.30**; **AD16–AD20 were not available for live execution**.
-- `node tests/core.test.js` (28 checks) and `node tests/language.test.js` (6 checks) pass. See [docs/VERIFICATION.md](docs/VERIFICATION.md).
+- `node tests/core.test.js` (28 checks), `node tests/language.test.js` (6 checks) and `node tests/preview.test.js` (10 interactive-preview checks) pass. See [docs/VERIFICATION.md](docs/VERIFICATION.md).
 - Deployable script is single merged `dist/BoardEdgeGenerator.js` + `.dfm`; do not add the three `src/` JS modules separately to the Altium project.
 
 ## Rebuild for developers
@@ -186,6 +187,7 @@ python tools/build_language.py
 python tools/build.py
 node tests/core.test.js
 node tests/language.test.js
+node tests/preview.test.js
 ```
 
-Version **1.5.1** · see [CHANGELOG.md](CHANGELOG.md) and the [v1.5.1 release notes](docs/RELEASE_NOTES_v1.5.1.md).
+Version **1.6.0** · see [CHANGELOG.md](CHANGELOG.md) and the [v1.6.0 release notes](docs/RELEASE_NOTES_v1.6.0.md).

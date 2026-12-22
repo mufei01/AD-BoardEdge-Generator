@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.6.0 — 2026-12-23
+
+### Added
+
+- **Interactive click-to-zoom local preview.** The live preview is now clickable:
+  - Click any **inset-table row**, the numbered **badge** in the drawing, or a **positioning mark** → the same 640×694 preview switches to a local zoom centered on that mark, anchored to its nearest left/right and top/bottom outer-frame edges.
+  - The zoom draws the selected mark at a larger scale with the gold outer frame, cyan dashed rail boundaries and both **X / Y inset dimension lines** (`X inset 5.00 mm`, `Y inset 3.50 mm`), plus a parameter card with the mark identity (`上边·左孔 / BE_TOOL_001`), X inset, Y inset, mark outer diameter, centre coordinates (bottom-left origin), owning process rail and rail width.
+  - Click **anywhere outside the zoomed mark / parameter card** (viewport background, header, footer) → the global overview is restored. Clicking inside the parameter card or on the selected mark keeps the zoom; a visible mark of another hole in the same crop focuses that hole.
+  - While zoomed, edits on the left (this mark's X / Y insets, diameter, board size, rail widths…) refresh both the zoomed drawing and the parameter card live. An invalid interim value (e.g. an empty field) shows the normal global “not ready” preview and keeps the selection, restoring the zoom once the value is valid again. If a mode change removes the selected mark, the selection is cleared and the overview stays.
+  - Hovering a row / badge / mark highlights it (hand cursor); a hint is shown at the right of the inset-table title in both languages.
+- New bilingual strings for the zoom header, hint, dimension labels and parameter card; the generated language module stays ASCII-only.
+
+### Changed
+
+- `BoardEdgeGenerator.dfm`: `imgPreview` now wires `OnClick`, `OnMouseDown` and `OnMouseMove` to the new preview interaction handlers.
+- `tests/preview.test.js` (new, dependency-free Node + vm + recording VCL canvas/form mock): 10 checks covering hit targets, hover, row/badge/mark zoom, inside/outside clicks, live updates and invalid-value recovery, mode-change selection clearing, English labels, and no-overlap text layout for all 8 marks in all-four mode and single-column modes (zh/en). `npm test` now runs **28 core + 6 language + 10 preview = 44 checks**.
+- Docs (README, README_EN, MANUAL) updated for the zoom interaction; README badges/test counts refreshed.
+
 ## 1.5.1 — 2026-12-23
 
 ### Changed

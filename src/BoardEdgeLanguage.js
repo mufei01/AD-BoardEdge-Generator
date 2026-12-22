@@ -84,7 +84,22 @@ var BoardEdgeLanguage = (function () {
             "railWidthTB": "T/B rail {1} mm",
             "railWidthLR": "L/R rail {1} mm",
             "holeDiaCallout": "Mark \u00d8{1} mm",
-            "previewHoleLegend": "Yellow ring / purple opening / red copper dot = positioning mark (no drill)"
+            "previewHoleLegend": "Yellow ring / purple opening / red copper dot = positioning mark (no drill)",
+            "insetTableHint": "Click a row or badge to zoom in",
+            "zoomBadge": "ZOOM  \u00b7  MARK {1} / {2}",
+            "zoomHint": "Click anywhere outside the zoomed mark to return to the global preview.",
+            "zoomHint2": "X = mark center to nearest left/right outer edge    |    Y = mark center to nearest top/bottom outer edge",
+            "zoomInfo": "ZOOM \u00d7{1}    |    {2}    |    OUTER {3} \u00d7 {4} mm",
+            "zoomDimX": "X inset {1} mm",
+            "zoomDimY": "Y inset {1} mm",
+            "zoomCardTitle": "MARK PARAMETERS",
+            "zoomParamXLabel": "X inset  \u00b7  to {1} edge",
+            "zoomParamYLabel": "Y inset  \u00b7  to {1} edge",
+            "zoomParamDiaLabel": "Mark outer diameter",
+            "zoomParamCenterLabel": "Center (origin: bottom-left)",
+            "zoomCenterValue": "X {1}    Y {2} mm",
+            "zoomRailInfo": "Process rail: {1}    |    rail width {2} mm",
+            "zoomFooter": "Live zoom \u00d7{1}  \u00b7  {2} px/mm  \u00b7  changes on the left update this view instantly"
         },
         zh: {
             "windowTitle": "AD \u677f\u8fb9\u751f\u6210\u5668",
@@ -166,7 +181,22 @@ var BoardEdgeLanguage = (function () {
             "railWidthTB": "\u4e0a/\u4e0b\u8fb9\u5bbd {1} mm",
             "railWidthLR": "\u5de6/\u53f3\u8fb9\u5bbd {1} mm",
             "holeDiaCallout": "\u5b9a\u4f4d\u70b9 \u00d8{1} mm",
-            "previewHoleLegend": "\u9ec4\u73af / \u7d2b\u533a / \u7ea2\u70b9 = \u5b9a\u4f4d\u70b9\uff08\u4e0d\u94bb\u5b54\uff09"
+            "previewHoleLegend": "\u9ec4\u73af / \u7d2b\u533a / \u7ea2\u70b9 = \u5b9a\u4f4d\u70b9\uff08\u4e0d\u94bb\u5b54\uff09",
+            "insetTableHint": "\u70b9\u51fb\u7f16\u53f7\u6216\u884c\u5c40\u90e8\u653e\u5927",
+            "zoomBadge": "\u5c40\u90e8\u653e\u5927  \u00b7  \u5b9a\u4f4d\u70b9 {1} / {2}",
+            "zoomHint": "\u70b9\u51fb\u653e\u5927\u533a\u57df\u4ee5\u5916\u4efb\u610f\u4f4d\u7f6e\uff0c\u6062\u590d\u5168\u5c40\u9884\u89c8\u3002",
+            "zoomHint2": "X = \u5b9a\u4f4d\u70b9\u4e2d\u5fc3\u5230\u6700\u8fd1\u5de6/\u53f3\u5916\u6846\u8fb9    |    Y = \u5b9a\u4f4d\u70b9\u4e2d\u5fc3\u5230\u6700\u8fd1\u4e0a/\u4e0b\u5916\u6846\u8fb9",
+            "zoomInfo": "\u653e\u5927 \u00d7{1}    |    {2}    |    \u5916\u6846 {3} \u00d7 {4} mm",
+            "zoomDimX": "X \u5185\u8fb9\u8ddd {1} mm",
+            "zoomDimY": "Y \u5185\u8fb9\u8ddd {1} mm",
+            "zoomCardTitle": "\u5b9a\u4f4d\u70b9\u53c2\u6570",
+            "zoomParamXLabel": "X \u5185\u8fb9\u8ddd  \u00b7  \u8ddd{1}",
+            "zoomParamYLabel": "Y \u5185\u8fb9\u8ddd  \u00b7  \u8ddd{1}",
+            "zoomParamDiaLabel": "\u5b9a\u4f4d\u70b9\u5916\u5f84",
+            "zoomParamCenterLabel": "\u4e2d\u5fc3\u5750\u6807\uff08\u5de6\u4e0b\u89d2\u4e3a\u539f\u70b9\uff09",
+            "zoomCenterValue": "X {1}    Y {2} mm",
+            "zoomRailInfo": "\u6240\u5728\u5de5\u827a\u8fb9\uff1a{1}    |    \u8fb9\u5bbd {2} mm",
+            "zoomFooter": "\u5c40\u90e8\u653e\u5927 \u00d7{1}  \u00b7  {2} px/mm  \u00b7  \u4fee\u6539\u5de6\u4fa7\u53c2\u6570\u5373\u65f6\u8054\u52a8"
         }
     };
 

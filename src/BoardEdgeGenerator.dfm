@@ -638,6 +638,9 @@ object frmBoardEdge: TfrmBoardEdge
     Width = 640
     Height = 694
     Stretch = False
+    OnClick = BoardEdgePreviewClick
+    OnMouseDown = BoardEdgePreviewMouseDown
+    OnMouseMove = BoardEdgePreviewMouseMove
   end
   object lblStatus: TLabel
     Left = 16

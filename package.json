@@ -1,10 +1,10 @@
 {
   "name": "ad-boardedge-generator",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "private": true,
   "description": "Altium Designer 16+ script plug-in for process rails and circular positioning marks with per-mark X/Y insets and annotated bilingual live preview",
   "scripts": {
-    "test": "node tests/core.test.js && node tests/language.test.js",
+    "test": "node tests/core.test.js && node tests/language.test.js && node tests/preview.test.js",
     "build:language": "python tools/build_language.py",
     "build": "python tools/build.py"
   }

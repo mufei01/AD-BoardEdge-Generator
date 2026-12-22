@@ -39,6 +39,7 @@
   - 框外尺寸线标出**外框长 / 外框宽**，标题行给出外框尺寸与圆角；边条标出上/下、左/右边宽；
   - 框内用绿色尺寸线标出**板内长度 / 板内宽度**（`板内长 152.40 mm`、`板内宽 101.60 mm`）；
   - 每个定位点旁用圆形编号 **1–8** 标记，预览下方的**定位点内边距表**逐行列出该孔的 `X`（左右内边距）与 `Y`（上下内边距），不再把 16 个值全堆在孔边造成遮挡；
+  - **点击局部放大**：点击参数表的任意一行、图中任意圆形编号或定位点，预览切换为该定位点的局部放大图（按最近的左/右、上/下外框边裁切），在原位尺寸线标出该孔的 `X` / `Y` 内边距，并在下方参数卡显示定位点名称/编号、X 内边距、Y 内边距、外径、中心坐标、所在工艺边与边宽。**点击放大区域以外任意位置**（参数卡和所选定位点本身以外，包括标题区）即恢复全局预览；在放大状态下修改左侧的参数（如该孔的 X / Y 内边距、外径、板内尺寸），放大图与参数卡实时更新。若输入暂时无效（如把数字删空），会先回到原来的“暂不可生成”全局提示，有效后自动恢复该点的放大视图；切换模式后若该点已不存在，则回到全局并清除选择。
   - 灰色虚线表示改动前的当前板框范围。
 - **模式相关控件自动切换**：上下模式只显示上/下边宽与上、下边 4 个孔的 X/Y 内边距；左右模式只显示左/右边宽与左、右边 4 个孔的 X/Y 内边距；上下左右模式两组共 16 个内边距全部显示。
 - **中英文切换**：右上角 `中文 / English` 按钮即时切换全部界面、标注、提示和校验信息，并记住语言选择。
@@ -61,6 +62,7 @@
    - 选“板边模式”——界面只显示该模式需要的边宽与内边距输入；
    - 填入**板内长度 / 板内宽度**（工艺边内侧的净尺寸，不含工艺边）；
    - 逐个修改当前显示的 X（左右）/ Y（上下）内边距，预览立即更新；
+   - 想看某个定位点的细节：点击下方参数表的对应行、图中圆形编号或定位点即可局部放大并查看该点的全部参数；点放大区外面回到全局预览；
    - 点击 **`生成到 PCB` / `Generate on PCB`**；
    - 插件不自动保存，请自行保存 `.PcbDoc`。
 
@@ -215,8 +217,8 @@ Y 方向（上下内边距）：上左 2.2 / 上右 2.8 / 下左 1.8 / 下右 3.
 
 - 目标 **AD16+**；只使用旧版 JScript/VCL/PCB API。实际运行验证 **AD21.2.0.30**；**AD16–AD20 未实机验证**。
 - v1.3 已实测：单文件部署、实时预览、三模式切换与控件显隐、独立内边距写入读回、Mark 样式（Top Layer/Solder/Paste/Overlay）读回、重跑清理、English/中文。
-- v1.4/v1.5 的 X/Y 双侧内边距、板内尺寸到外框尺寸的换算和模式对应关系由 Node 自动化覆盖；对话框与预览由离线 VCL mock 冒烟覆盖；实机 AD21 复测情况见 [VERIFICATION.md](VERIFICATION.md)。
-- 自动化：`tests/core.test.js` **28 项**、`tests/language.test.js` **6 项**，全部通过。
+- v1.4–v1.6 的 X/Y 双侧内边距、板内尺寸到外框尺寸的换算、模式对应关系和点击局部放大交互由 Node 自动化覆盖；对话框与预览由离线 VCL mock 覆盖；实机 AD21 复测情况见 [VERIFICATION.md](VERIFICATION.md)。
+- 自动化：`tests/core.test.js` **28 项**、`tests/language.test.js` **6 项**、`tests/preview.test.js` **10 项**（离线 VCL 模拟：点击定位点/行/编号放大、放大区内外点击切换、放大状态下实时更新与模式切换、中英文与多尺寸文字无重叠），全部通过。
 - 部署：`dist/BoardEdgeGenerator.js` + 同名 `.dfm` 是合并后的单脚本；不要改为在 AD 工程中分别加载三个 `src` JS 文档（本次 AD21 曾因此脚本宿主崩溃）。
 - 设置格式升级为 **schema 6**（板内尺寸 + 16 个内边距）。读取时会迁移同一板子的 schema 4 / 5 设置：旧格式里的外框尺寸会减去已启用工艺边，换算成板内尺寸；旧 8 个内边距保持不变，schema 4 缺少的新 8 个用固定的 3.5 默认值补齐。
 
@@ -228,7 +230,7 @@ AD-BoardEdge-Generator/
 ├─ dist/                          # runnable merged BoardEdgeGenerator.js + .dfm
 ├─ src/                           # BoardEdgeCore.js / BoardEdgeLanguage.js / host / dfm
 ├─ tools/                         # build_language.py, build.py (Python)
-├─ tests/                         # core.test.js, language.test.js (Node, no deps)
+├─ tests/                         # core.test.js, language.test.js, preview.test.js (Node, no deps)
 ├─ docs/screenshots/              # real AD21 screenshots
 ├─ docs/VERIFICATION.md
 ├─ package.json
@@ -243,8 +245,9 @@ python tools/build_language.py   # after editing language source
 python tools/build.py            # merge src -> dist
 node tests/core.test.js
 node tests/language.test.js
+node tests/preview.test.js
 ```
 
 ## 9. 版本
 
-当前版本 **1.5.1**。完整变更见 [CHANGELOG.md](../CHANGELOG.md)，本版 Release 说明见 [RELEASE_NOTES_v1.5.1.md](RELEASE_NOTES_v1.5.1.md)。
+当前版本 **1.6.0**。完整变更见 [CHANGELOG.md](../CHANGELOG.md)，本版 Release 说明见 [RELEASE_NOTES_v1.6.0.md](RELEASE_NOTES_v1.6.0.md)。

@@ -1,6 +1,49 @@
-# Verification record — v1.5.1
+# Verification record — v1.6.0
 
 Date: 2026-12-23 (Asia/Shanghai)
+
+## v1.6.0 addendum — interactive click-to-zoom preview
+
+`tests/preview.test.js` (new, **10 / 10 pass**, dependency-free Node) runs the real
+`src/BoardEdgeGenerator.js` inside a Node `vm` with the real core/language modules, a mock
+VCL form built from the real DFM control list, and a recording `TCanvas`
+(`TextOut`/`Rectangle`/`RoundRect`/`Ellipse`/`MoveTo`/`LineTo`). It does not replace a
+native AD21 run; no new native run was made for v1.6.0.
+
+- Global preview emits the click hint, and registers row rectangles + badge circles +
+  mark circles for all 4 marks. Hit areas lie inside the 640×694 bitmap.
+- Hover (MouseMove) highlights the matching row/mark and sets `Cursor = -21`
+  (`crHandPoint`; 0 = default outside). MouseDown alone is enough to capture click
+  coordinates even without a preceding MouseMove.
+- Clicking a row / badge switches `viewMode` to `zoom` for that mark; the zoom header,
+  both in-place dimension labels and all parameter-card values are asserted for
+  `上边·左孔 / BE_TOOL_001` (5.00 / 3.50 mm, Ø 2.00 mm, centre X 5.00 Y 68.50 mm, top rail
+  6.00 mm) and for `下边·右孔 / BE_TOOL_004` (clicked via its numbered badge; nearest
+  edges right/bottom).
+- Inside the zoom: clicking the parameter card or the selected mark keeps zoom; clicking
+  the viewport background or header restores the global preview and clears the
+  selection. The global table/legend is not drawn while zoomed.
+- Live update while zoomed: editing `edtTopLeftInset` to 8.000 refreshes the zoom
+  dimension/card to `X inset 8.00 mm` and centre X 8.00; an empty (invalid) value falls
+  back to the global not-ready view while retaining the selection, then restores the
+  zoom when valid again. Switching to 左右模式 (vertical) clears the vanished top-rail
+  selection and stays in the global preview.
+- English zoom labels are asserted (`ZOOM · MARK 1 / 4`, `MARK PARAMETERS`,
+  `X inset 5.00 mm`, `Process rail: Top | rail width 6.00 mm`, …).
+- A conservative text-box overlap audit (CJK width = 1.33 × font points, ASCII = 0.62 ×,
+  height = 1.34 × + 3 px) reports **0 overlapping labels** for the global view and for
+  the zoom view of every mark in all-four mode (zh and en, default and a wide custom
+  200×140 board), and for both single-column modes (横向/纵向, zh and en). All recorded
+  zoom text is inside the 640×694 bitmap.
+- A one-off fuzz pass over zero/max corner radius, small boards, Ø 6 mm marks in a 10 mm
+  rail, deep insets, thin-rail warnings and off-rail warnings (zh/en) also produced no
+  exceptions, no text-box overlaps and no text outside the bitmap for valid plans.
+- The recording canvas was additionally serialized and rendered to a scratch PNG (Pillow
+  scratch renderer, not part of the repo) to eyeball the zoom layout: clipped rounded
+  outer outline, dashed rail boundary, 3-layer mark, inset dimension lines and parameter
+  card are all visible and legible.
+
+Run: `node tests/preview.test.js` (or `npm test` → 28 core + 6 language + 10 preview = **44**).
 
 ## Environment
 

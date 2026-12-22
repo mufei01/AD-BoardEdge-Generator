@@ -785,7 +785,22 @@ var BoardEdgeLanguage = (function () {
             "railWidthTB": "T/B rail {1} mm",
             "railWidthLR": "L/R rail {1} mm",
             "holeDiaCallout": "Mark \u00d8{1} mm",
-            "previewHoleLegend": "Yellow ring / purple opening / red copper dot = positioning mark (no drill)"
+            "previewHoleLegend": "Yellow ring / purple opening / red copper dot = positioning mark (no drill)",
+            "insetTableHint": "Click a row or badge to zoom in",
+            "zoomBadge": "ZOOM  \u00b7  MARK {1} / {2}",
+            "zoomHint": "Click anywhere outside the zoomed mark to return to the global preview.",
+            "zoomHint2": "X = mark center to nearest left/right outer edge    |    Y = mark center to nearest top/bottom outer edge",
+            "zoomInfo": "ZOOM \u00d7{1}    |    {2}    |    OUTER {3} \u00d7 {4} mm",
+            "zoomDimX": "X inset {1} mm",
+            "zoomDimY": "Y inset {1} mm",
+            "zoomCardTitle": "MARK PARAMETERS",
+            "zoomParamXLabel": "X inset  \u00b7  to {1} edge",
+            "zoomParamYLabel": "Y inset  \u00b7  to {1} edge",
+            "zoomParamDiaLabel": "Mark outer diameter",
+            "zoomParamCenterLabel": "Center (origin: bottom-left)",
+            "zoomCenterValue": "X {1}    Y {2} mm",
+            "zoomRailInfo": "Process rail: {1}    |    rail width {2} mm",
+            "zoomFooter": "Live zoom \u00d7{1}  \u00b7  {2} px/mm  \u00b7  changes on the left update this view instantly"
         },
         zh: {
             "windowTitle": "AD \u677f\u8fb9\u751f\u6210\u5668",
@@ -867,7 +882,22 @@ var BoardEdgeLanguage = (function () {
             "railWidthTB": "\u4e0a/\u4e0b\u8fb9\u5bbd {1} mm",
             "railWidthLR": "\u5de6/\u53f3\u8fb9\u5bbd {1} mm",
             "holeDiaCallout": "\u5b9a\u4f4d\u70b9 \u00d8{1} mm",
-            "previewHoleLegend": "\u9ec4\u73af / \u7d2b\u533a / \u7ea2\u70b9 = \u5b9a\u4f4d\u70b9\uff08\u4e0d\u94bb\u5b54\uff09"
+            "previewHoleLegend": "\u9ec4\u73af / \u7d2b\u533a / \u7ea2\u70b9 = \u5b9a\u4f4d\u70b9\uff08\u4e0d\u94bb\u5b54\uff09",
+            "insetTableHint": "\u70b9\u51fb\u7f16\u53f7\u6216\u884c\u5c40\u90e8\u653e\u5927",
+            "zoomBadge": "\u5c40\u90e8\u653e\u5927  \u00b7  \u5b9a\u4f4d\u70b9 {1} / {2}",
+            "zoomHint": "\u70b9\u51fb\u653e\u5927\u533a\u57df\u4ee5\u5916\u4efb\u610f\u4f4d\u7f6e\uff0c\u6062\u590d\u5168\u5c40\u9884\u89c8\u3002",
+            "zoomHint2": "X = \u5b9a\u4f4d\u70b9\u4e2d\u5fc3\u5230\u6700\u8fd1\u5de6/\u53f3\u5916\u6846\u8fb9    |    Y = \u5b9a\u4f4d\u70b9\u4e2d\u5fc3\u5230\u6700\u8fd1\u4e0a/\u4e0b\u5916\u6846\u8fb9",
+            "zoomInfo": "\u653e\u5927 \u00d7{1}    |    {2}    |    \u5916\u6846 {3} \u00d7 {4} mm",
+            "zoomDimX": "X \u5185\u8fb9\u8ddd {1} mm",
+            "zoomDimY": "Y \u5185\u8fb9\u8ddd {1} mm",
+            "zoomCardTitle": "\u5b9a\u4f4d\u70b9\u53c2\u6570",
+            "zoomParamXLabel": "X \u5185\u8fb9\u8ddd  \u00b7  \u8ddd{1}",
+            "zoomParamYLabel": "Y \u5185\u8fb9\u8ddd  \u00b7  \u8ddd{1}",
+            "zoomParamDiaLabel": "\u5b9a\u4f4d\u70b9\u5916\u5f84",
+            "zoomParamCenterLabel": "\u4e2d\u5fc3\u5750\u6807\uff08\u5de6\u4e0b\u89d2\u4e3a\u539f\u70b9\uff09",
+            "zoomCenterValue": "X {1}    Y {2} mm",
+            "zoomRailInfo": "\u6240\u5728\u5de5\u827a\u8fb9\uff1a{1}    |    \u8fb9\u5bbd {2} mm",
+            "zoomFooter": "\u5c40\u90e8\u653e\u5927 \u00d7{1}  \u00b7  {2} px/mm  \u00b7  \u4fee\u6539\u5de6\u4fa7\u53c2\u6570\u5373\u65f6\u8054\u52a8"
         }
     };
 
@@ -1028,7 +1058,13 @@ var beState = {
     existingPadCount: 0,
     existingEdgeTrackCount: 0,
     notice: "",
-    noticeFailed: false
+    noticeFailed: false,
+    viewMode: "global",
+    focusHoleKey: "",
+    hoverKey: "",
+    previewHitTargets: [],
+    mouseX: null,
+    mouseY: null
 };
 
 /* ------------------------------------------------------------------------- */
@@ -1536,6 +1572,12 @@ function beInitializeDialog() {
     beState.noticeFailed = false;
     beState.populating = false;
     beState.generating = false;
+    beState.viewMode = "global";
+    beState.focusHoleKey = "";
+    beState.hoverKey = "";
+    beState.previewHitTargets = [];
+    beState.mouseX = null;
+    beState.mouseY = null;
 
     if (board === null) {
         beState.boardAvailable = false;
@@ -1646,6 +1688,95 @@ function beSetCanvasFont(canvas, size, bold, color) {
     canvas.Brush.Style = 1;
 }
 
+/*
+ * Interactive preview support.
+ *
+ * Every draw records the clickable regions it just painted (holes, the inset
+ * table rows and, while zoomed, the parameter card). Mouse handling then
+ * hit-tests the pixels that are actually on screen instead of duplicating
+ * the layout geometry. A clicked hole switches the same preview bitmap to a
+ * zoomed local view; clicking anywhere outside that local view returns to
+ * the global preview.
+ */
+function beHoleKey(hole) {
+    return hole.edge + ":" + hole.endName;
+}
+
+function beHoleLabelKey(hole) {
+    if (hole.edge === "top") {
+        return hole.endName === "start" ? "topLeftInsetLabel" : "topRightInsetLabel";
+    }
+    if (hole.edge === "bottom") {
+        return hole.endName === "start" ? "bottomLeftInsetLabel" : "bottomRightInsetLabel";
+    }
+    if (hole.edge === "left") {
+        return hole.endName === "start" ? "leftTopInsetLabel" : "leftBottomInsetLabel";
+    }
+    return hole.endName === "start" ? "rightTopInsetLabel" : "rightBottomInsetLabel";
+}
+
+function beFindHoleByKey(plan, key) {
+    for (var i = 0; i < plan.holes.length; i++) {
+        if (beHoleKey(plan.holes[i]) === key) {
+            return plan.holes[i];
+        }
+    }
+    return null;
+}
+
+function beAddHitTarget(target) {
+    beState.previewHitTargets.push(target);
+}
+
+function beHitTestPreview(x, y) {
+    var targets = beState.previewHitTargets;
+    for (var i = targets.length - 1; i >= 0; i--) {
+        var t = targets[i];
+        if (t.shape === "circle") {
+            var dx = x - t.cx;
+            var dy = y - t.cy;
+            if (dx * dx + dy * dy <= t.r * t.r) {
+                return t;
+            }
+        } else if (x >= t.x1 && x <= t.x2 && y >= t.y1 && y <= t.y2) {
+            return t;
+        }
+    }
+    return null;
+}
+
+/*
+ * Clip a pixel-space line segment against an axis-aligned rectangle using
+ * Liang-Barsky. Returns [x1, y1, x2, y2] or null when nothing is visible.
+ * The zoomed view uses this instead of canvas clipping so it works with the
+ * plain VCL TCanvas available in Altium Designer 16+ script forms.
+ */
+function beClipLineSegment(x1, y1, x2, y2, minX, minY, maxX, maxY) {
+    var dx = x2 - x1;
+    var dy = y2 - y1;
+    var t0 = 0;
+    var t1 = 1;
+    var p = [-dx, dx, -dy, dy];
+    var q = [x1 - minX, maxX - x1, y1 - minY, maxY - y1];
+    for (var i = 0; i < 4; i++) {
+        if (p[i] === 0) {
+            if (q[i] < 0) {
+                return null;
+            }
+        } else {
+            var r = q[i] / p[i];
+            if (p[i] < 0) {
+                if (r > t1) { return null; }
+                if (r > t0) { t0 = r; }
+            } else {
+                if (r < t0) { return null; }
+                if (r < t1) { t1 = r; }
+            }
+        }
+    }
+    return [x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy];
+}
+
 function beDrawPreview(plan) {
     var f = frmBoardEdge;
     var bmp = f.imgPreview.Picture.Bitmap;
@@ -1681,6 +1812,27 @@ function beDrawPreview(plan) {
     c.Lock;
     try {
         beFillRect(c, 0, 0, Wpx, Hpx, bg);
+
+        // This draw starts a new interactive snapshot. While a hole is
+        // selected and still exists in a valid plan, render the zoomed local
+        // view instead of the global overview (same bitmap, same heading).
+        beState.previewHitTargets = [];
+        var zoomHole = null;
+        if (plan.ok && beState.focusHoleKey !== "") {
+            zoomHole = beFindHoleByKey(plan, beState.focusHoleKey);
+            if (zoomHole === null) {
+                // The active mode no longer contains this mark: go back to
+                // the global preview and forget the stale selection.
+                beState.focusHoleKey = "";
+                beState.hoverKey = "";
+            }
+        }
+        if (zoomHole !== null) {
+            beState.viewMode = "zoom";
+            beDrawZoomPreview(c, plan, zoomHole);
+            return;
+        }
+        beState.viewMode = "global";
 
         // In-preview heading.
         beSetCanvasFont(c, 11, true, text);
@@ -1841,19 +1993,6 @@ function beDrawPreview(plan) {
          * table below the drawing lists its X (left/right) and Y (top/bottom)
          * values. The layout is deterministic and does not overlap anywhere.
          */
-        function beHoleLabelKey(hole) {
-            if (hole.edge === "top") {
-                return hole.endName === "start" ? "topLeftInsetLabel" : "topRightInsetLabel";
-            }
-            if (hole.edge === "bottom") {
-                return hole.endName === "start" ? "bottomLeftInsetLabel" : "bottomRightInsetLabel";
-            }
-            if (hole.edge === "left") {
-                return hole.endName === "start" ? "leftTopInsetLabel" : "leftBottomInsetLabel";
-            }
-            return hole.endName === "start" ? "rightTopInsetLabel" : "rightBottomInsetLabel";
-        }
-
         function drawNumberBadge(cx, cy, number, radius, fontSize) {
             beFillCircle(c, cx, cy, radius, accent, accent, 1);
             beSetCanvasFont(c, fontSize, true, bg);
@@ -1883,6 +2022,14 @@ function beDrawPreview(plan) {
                     by = hole.yFromTop ? hy + holeRadiusPx + 12 : hy - holeRadiusPx - 12;
                 }
                 drawNumberBadge(bx, by, hole.index, badgeR, 7);
+                var badgeKey = beHoleKey(hole);
+                if (beState.hoverKey === badgeKey) {
+                    beStrokeCircle(c, bx, by, badgeR + 3, accent, 2);
+                }
+                beAddHitTarget({
+                    kind: "hole", key: badgeKey, shape: "circle",
+                    cx: bx, cy: by, r: badgeR + 3
+                });
             }
         }
 
@@ -1894,6 +2041,10 @@ function beDrawPreview(plan) {
             var tableTopPx = 468;
             beSetCanvasFont(c, 8, true, accent);
             c.TextOut(22, tableTopPx, beT("insetTableTitle"));
+            // Click affordance: right-aligned hint on the table title line.
+            var tableHint = beT("insetTableHint");
+            beSetCanvasFont(c, 8, false, accent);
+            c.TextOut(Wpx - 22 - c.TextWidth(tableHint), tableTopPx, tableHint);
             beStrokeLine(c, 22, tableTopPx + 17, Wpx - 22, tableTopPx + 17, dimColor, 1, 0);
             var twoCols = n > 4;
             var rows = twoCols ? Math.ceil(n / 2) : n;
@@ -1903,8 +2054,19 @@ function beDrawPreview(plan) {
                 var row = (twoCols && ti >= rows) ? ti - rows : ti;
                 var rowX = 22 + col * 302;
                 var rowY = tableTopPx + 26 + row * 24;
+                var rowKey = beHoleKey(hole);
+                var rowHover = beState.hoverKey === rowKey;
+                var rowWidth = twoCols ? 292 : 594;
+                if (rowHover) {
+                    beFillRoundShape(c, rowX - 4, rowY - 5, rowX - 4 + rowWidth,
+                        rowY + 19, 4, true, beColor(30, 45, 68));
+                }
+                beAddHitTarget({
+                    kind: "hole", key: rowKey, shape: "rect",
+                    x1: rowX - 4, y1: rowY - 5, x2: rowX - 4 + rowWidth, y2: rowY + 19
+                });
                 drawNumberBadge(rowX + 8, rowY + 8, hole.index, 7, 7);
-                beSetCanvasFont(c, 8, false, text);
+                beSetCanvasFont(c, 8, false, rowHover ? white : text);
                 var lineText = beT(beHoleLabelKey(hole)) +
                     "    X " + beFormat(o[hole.xInsetKey], 2) +
                     "    Y " + beFormat(o[hole.yInsetKey], 2);
@@ -1970,6 +2132,16 @@ function beDrawPreview(plan) {
                     markCopper, markCopper, 1);
                 beStrokeCircle(c, markX, markY, Math.max(0, holeRadiusPx - markWidthPx / 2),
                     markSilk, markWidthPx);
+                var markKey = beHoleKey(plan.holes[h]);
+                if (beState.hoverKey === markKey) {
+                    beStrokeCircle(c, markX, markY, holeRadiusPx + 5.5, accent, 2);
+                }
+                // Generous invisible hit radius so even a 2 mm mark is easy
+                // to click in the overview.
+                beAddHitTarget({
+                    kind: "hole", key: markKey, shape: "circle",
+                    cx: markX, cy: markY, r: Math.max(10, holeRadiusPx * 1.25)
+                });
             }
         }
 
@@ -2005,6 +2177,348 @@ function beDrawPreview(plan) {
         c.Unlock;
         f.imgPreview.Repaint();
     }
+}
+
+/*
+ * Local zoom view for one positioning mark (same 640x694 preview bitmap).
+ *
+ * The crop is anchored to the outer-frame edges nearest to the selected mark
+ * (left/right and top/bottom) so the X/Y inset dimensions are visible together
+ * with the mark itself. Fills, outlines and rail boundaries are clipped to the
+ * zoom viewport geometrically, and a parameter card below the viewport repeats
+ * every live value for the selected mark.
+ */
+function beDrawZoomPreview(c, plan, hole) {
+    var Wpx = BE_IMAGE_WIDTH;
+    var Hpx = BE_IMAGE_HEIGHT;
+    var o = plan.options;
+    var W = plan.outerWidth;
+    var H = plan.outerHeight;
+    var L = plan.layout;
+    var text = beColor(226, 232, 240);
+    var muted = beColor(148, 163, 184);
+    var accent = beColor(125, 211, 252);
+    var gold = beColor(246, 196, 83);
+    var green = beColor(134, 239, 172);
+    var white = beColor(248, 250, 252);
+    var bg = beColor(11, 18, 32);
+    var zoomBg = beColor(8, 14, 25);
+    var railFill = beColor(23, 75, 65);
+    var innerFill = beColor(10, 42, 37);
+    var boardFill = beColor(14, 52, 45);
+    var markCopper = beColor(255, 0, 0);
+    var markMask = beColor(128, 0, 128);
+    var markSilk = beColor(255, 255, 0);
+    var cardBg = beColor(17, 29, 47);
+    var cardBorder = beColor(51, 65, 85);
+    var tileBg = beColor(24, 39, 61);
+    var tileBorder = beColor(38, 55, 80);
+
+    var R = o.cornerRadius;
+    if (R < 0) { R = 0; }
+    if (R > Math.min(W, H) / 2) { R = Math.min(W, H) / 2; }
+    var d = o.holeDiameter;
+    var rMm = d / 2;
+    var holeK = beHoleKey(hole);
+    var holeLabel = beT(beHoleLabelKey(hole));
+    var insetX = hole.xFromLeft ? hole.x : W - hole.x;
+    var insetY = hole.yFromTop ? H - hole.y : hole.y;
+    var xSideName = hole.xFromLeft ? beT("railLeft") : beT("railRight");
+    var ySideName = hole.yFromTop ? beT("railTop") : beT("railBottom");
+    var ownRailWidth = plan.edges[hole.edge].railWidth;
+    var ownRailName = hole.edge === "top" ? beT("railTop") :
+        hole.edge === "bottom" ? beT("railBottom") :
+        hole.edge === "left" ? beT("railLeft") : beT("railRight");
+
+    /* ---- Choose the local crop and map millimetres to viewport pixels ---- */
+    var vpLeft = 22;
+    var vpTop = 96;
+    var vpWidth = 596;
+    var vpHeight = 372;
+    var vpRight = vpLeft + vpWidth;
+    var vpBottom = vpTop + vpHeight;
+    // Keep the selected mark at ~62% of the crop (measured from its nearest
+    // outer edge) with enough room on the interior side for its dimension
+    // labels. This keeps the zoom factor roughly constant for small insets
+    // while still following a mark that was moved deep into the board.
+    var spanX = Math.max(22, insetX + Math.max(insetX * 0.6, d * 2 + 6),
+        d * 5, R * 2 + d * 2);
+    var spanY = Math.max(16, insetY + Math.max(insetY * 0.6, d * 2 + 6),
+        d * 5, R * 2 + d * 2);
+    if (hole.edge === "top" || hole.edge === "bottom") {
+        spanY = Math.max(spanY, ownRailWidth + d * 2 + 2);
+    } else {
+        spanX = Math.max(spanX, ownRailWidth + d * 2 + 2);
+    }
+    if (spanX > W) { spanX = W; }
+    if (spanY > H) { spanY = H; }
+    var padX = 46;
+    var padY = 36;
+    var scale = Math.min((vpWidth - 2 * padX) / spanX, (vpHeight - 2 * padY) / spanY);
+    var usedW = spanX * scale;
+    var usedH = spanY * scale;
+    var regionLeft = hole.xFromLeft ? 0 : W - spanX;
+    var regionTop = hole.yFromTop ? H : spanY;
+    var originX = vpLeft + (vpWidth - usedW) / 2;
+    var originY = vpTop + (vpHeight - usedH) / 2;
+    var globalScale = Math.min(478 / W, 342 / H);
+    var factor = globalScale > 0 ? scale / globalScale : 0;
+
+    function zx(mm) { return originX + (mm - regionLeft) * scale; }
+    function zy(mm) { return originY + (regionTop - mm) * scale; }
+
+    function tickZ(x, y, color) {
+        beStrokeLine(c, x - 3, y + 3, x + 3, y - 3, color, 1, 0);
+    }
+
+    function zTag(x, y, value, color, size, bold, align) {
+        beSetCanvasFont(c, size || 8, !!bold, color);
+        var tw = c.TextWidth(value);
+        var th = c.TextHeight(value);
+        if (th < 8) { th = 13; }
+        if (align === "center") { x = x - tw / 2; }
+        else if (align === "right") { x = x - tw; }
+        x = Math.round(x);
+        y = Math.round(y);
+        // Tag backgrounds use the viewport colour so they cleanly mask the
+        // lines running underneath the dimension text.
+        beFillRect(c, x - 3, y - 1, x + tw + 3, y + th + 1, zoomBg);
+        c.Brush.Style = 1;
+        c.Font.Color = color;
+        c.TextOut(x, y, value);
+        return tw;
+    }
+
+    /* ---- Zoom header (replaces the global legend lines) ---- */
+    beSetCanvasFont(c, 11, true, text);
+    c.TextOut(22, 14, beT("previewTitle"));
+    beSetCanvasFont(c, 8, false, accent);
+    var zoomBadgeText = beT("zoomBadge", [hole.index, plan.holes.length]);
+    c.TextOut(Wpx - 22 - c.TextWidth(zoomBadgeText), 18, zoomBadgeText);
+    c.TextOut(22, 38, beT("zoomHint"));
+    beSetCanvasFont(c, 8, false, muted);
+    c.TextOut(22, 54, beT("zoomHint2"));
+    c.TextOut(22, 70, beT("zoomInfo", [
+        beFormat(factor, 1), holeLabel + " \u00b7 " + hole.name,
+        beFormat(W, 2), beFormat(H, 2)
+    ]));
+
+    /* ---- Viewport background and clipped panel fills ---- */
+    beFillRect(c, vpLeft, vpTop, vpRight, vpBottom, zoomBg);
+    var overlayInner = false;
+    if (L !== null && L !== undefined && L.tbOn && L.lrOn &&
+        L.topOn && L.bottomOn && L.leftOn && L.rightOn) {
+        var minMargin = Math.min(L.innerLeft, W - L.innerRight, L.innerBottom, H - L.innerTop);
+        if (minMargin > 0.001 && R <= minMargin + 0.0001) {
+            overlayInner = true;
+        }
+    }
+    var panelFill = overlayInner ? railFill : boardFill;
+    // Rounded outer silhouette, painted row by row inside the viewport only.
+    for (var py = vpTop; py < vpBottom; py++) {
+        var yMm = regionTop - (py + 0.5 - originY) / scale;
+        if (yMm < 0 || yMm > H) { continue; }
+        var span = BoardEdgeCore.horizontalSpanAtY(W, H, R, yMm);
+        if (span === null) { continue; }
+        var fxA = zx(span[0]);
+        var fxB = zx(span[1]);
+        if (fxA < vpLeft) { fxA = vpLeft; }
+        if (fxB > vpRight) { fxB = vpRight; }
+        if (fxB > fxA) {
+            beFillRect(c, fxA, py, fxB, py + 1, panelFill);
+        }
+    }
+    if (overlayInner && L !== null && L !== undefined) {
+        var bx1 = zx(L.innerLeft);
+        var bx2 = zx(L.innerRight);
+        var by1 = zy(L.innerTop);
+        var by2 = zy(L.innerBottom);
+        if (bx1 < vpLeft) { bx1 = vpLeft; }
+        if (bx2 > vpRight) { bx2 = vpRight; }
+        if (by1 < vpTop) { by1 = vpTop; }
+        if (by2 > vpBottom) { by2 = vpBottom; }
+        if (bx2 > bx1 && by2 > by1) {
+            beFillRect(c, bx1, by1, bx2, by2, innerFill);
+        }
+    }
+
+    /* ---- Gold outer outline and cyan dashed rail boundaries ---- */
+    var outline = plan.outline;
+    var ozPoints = [];
+    for (var q = 0; q < outline.length; q++) {
+        var oseg = outline[q];
+        if (oseg.kind === "line") {
+            ozPoints.push([oseg.x, oseg.y]);
+        } else {
+            var ospan = oseg.a2 - oseg.a1;
+            var osteps = Math.max(4, Math.ceil(Math.abs(ospan) / (90 / 24)));
+            for (var ok = 0; ok < osteps; ok++) {
+                var oangle = (oseg.a1 + ospan * ok / osteps) * Math.PI / 180;
+                ozPoints.push([
+                    oseg.cx + oseg.r * Math.cos(oangle),
+                    oseg.cy + oseg.r * Math.sin(oangle)
+                ]);
+            }
+        }
+    }
+    for (var oi = 0; oi < ozPoints.length; oi++) {
+        var op1 = ozPoints[oi];
+        var op2 = ozPoints[(oi + 1) % ozPoints.length];
+        var oclip = beClipLineSegment(zx(op1[0]), zy(op1[1]), zx(op2[0]), zy(op2[1]),
+            vpLeft + 1, vpTop + 1, vpRight - 1, vpBottom - 1);
+        if (oclip !== null) {
+            beStrokeLine(c, oclip[0], oclip[1], oclip[2], oclip[3], gold, 3, 0);
+        }
+    }
+    for (var b = 0; b < plan.breakLines.length; b++) {
+        var bl = plan.breakLines[b];
+        var bclip = beClipLineSegment(zx(bl.x1), zy(bl.y1), zx(bl.x2), zy(bl.y2),
+            vpLeft + 1, vpTop + 1, vpRight - 1, vpBottom - 1);
+        if (bclip !== null) {
+            beStrokeLine(c, bclip[0], bclip[1], bclip[2], bclip[3], accent, 2, 2);
+        }
+    }
+
+    /* ---- Positioning marks (zoomed, same three-layer reference style) ---- */
+    var holeRadiusPx = rMm * scale;
+    var markStyle = BoardEdgeCore.TOOL_STYLE;
+    var markWidthPx = Math.max(2, Math.round(holeRadiusPx * 2 * markStyle.ringWidthRatio));
+    var hitR = Math.max(14, holeRadiusPx + 6);
+    var h;
+    var markX;
+    var markY;
+    var mk;
+    for (h = 0; h < plan.holes.length; h++) {
+        markX = zx(plan.holes[h].x);
+        markY = zy(plan.holes[h].y);
+        if (markX - holeRadiusPx < vpLeft || markX + holeRadiusPx > vpRight ||
+            markY - holeRadiusPx < vpTop || markY + holeRadiusPx > vpBottom) {
+            continue;
+        }
+        mk = beHoleKey(plan.holes[h]);
+        beFillCircle(c, markX, markY, holeRadiusPx * markStyle.maskRatio,
+            markMask, markMask, 1);
+        beFillCircle(c, markX, markY, holeRadiusPx * markStyle.copperRatio,
+            markCopper, markCopper, 1);
+        beStrokeCircle(c, markX, markY, Math.max(0, holeRadiusPx - markWidthPx / 2),
+            markSilk, markWidthPx);
+        if (mk === holeK) {
+            beStrokeCircle(c, markX, markY, holeRadiusPx + 7, accent, 2);
+        }
+        beAddHitTarget({
+            kind: "hole", key: mk, shape: "circle",
+            cx: markX, cy: markY, r: mk === holeK ? Math.max(hitR, holeRadiusPx + 10) : hitR
+        });
+    }
+
+    /* ---- Local X / Y inset dimensions for the selected mark ---- */
+    var offForX = Math.min(Math.max(rMm + 3.2, d * 1.6), spanY * 0.30);
+    var offForY = Math.min(Math.max(rMm + 3.2, d * 1.6), spanX * 0.30);
+    if (offForX < rMm + 1.0) { offForX = rMm + 1.0; }
+    if (offForY < rMm + 1.0) { offForY = rMm + 1.0; }
+    var edgeX = hole.xFromLeft ? 0 : W;
+    var edgeY = hole.yFromTop ? H : 0;
+    var edgeXPx = zx(edgeX);
+    var edgeYPx = zy(edgeY);
+    var holeXPx = zx(hole.x);
+    var holeYPx = zy(hole.y);
+
+    // X inset: horizontal dimension from the nearest left/right frame edge.
+    var yDim = hole.yFromTop ? hole.y - offForX : hole.y + offForX;
+    var yDimPx = zy(yDim);
+    var yBeyondPx = yDimPx + (hole.yFromTop ? 5 : -5);
+    beStrokeLine(c, edgeXPx, edgeYPx, edgeXPx, yBeyondPx, accent, 1, 0);
+    beStrokeLine(c, holeXPx, holeYPx + (hole.yFromTop ? 1 : -1) * (holeRadiusPx + 4),
+        holeXPx, yBeyondPx, accent, 1, 0);
+    beStrokeLine(c, edgeXPx, yDimPx, holeXPx, yDimPx, accent, 1, 0);
+    tickZ(edgeXPx, yDimPx, accent);
+    tickZ(holeXPx, yDimPx, accent);
+    zTag((edgeXPx + holeXPx) / 2, yDimPx - 21,
+        beT("zoomDimX", [beFormat(insetX, 2)]), accent, 8, true, "center");
+
+    // Y inset: vertical dimension from the nearest top/bottom frame edge.
+    var xDim = hole.xFromLeft ? hole.x + offForY : hole.x - offForY;
+    var xDimPx = zx(xDim);
+    var xBeyondPx = xDimPx + (hole.xFromLeft ? 5 : -5);
+    beStrokeLine(c, edgeXPx, edgeYPx, xBeyondPx, edgeYPx, green, 1, 0);
+    beStrokeLine(c, holeXPx + (hole.xFromLeft ? 1 : -1) * (holeRadiusPx + 4), holeYPx,
+        xBeyondPx, holeYPx, green, 1, 0);
+    beStrokeLine(c, xDimPx, edgeYPx, xDimPx, holeYPx, green, 1, 0);
+    tickZ(xDimPx, edgeYPx, green);
+    tickZ(xDimPx, holeYPx, green);
+    var dimYText = beT("zoomDimY", [beFormat(insetY, 2)]);
+    beSetCanvasFont(c, 8, true, green);
+    var dimYW = c.TextWidth(dimYText);
+    var dimYLabelX = hole.xFromLeft ? xDimPx + 8 : xDimPx - 8 - dimYW;
+    zTag(dimYLabelX, (edgeYPx + holeYPx) / 2 - 9, dimYText, green, 8, true, "left");
+
+    /* ---- Parameter card below the viewport ---- */
+    var cardLeft = 22;
+    var cardTop = 480;
+    var cardRight = 618;
+    var cardBottom = 654;
+    beFillRoundShape(c, cardLeft, cardTop, cardRight, cardBottom, 12, true, cardBg);
+    beStrokeRoundShape(c, cardLeft, cardTop, cardRight, cardBottom, 12, true, cardBorder, 1);
+    beAddHitTarget({
+        kind: "card", shape: "rect",
+        x1: cardLeft - 4, y1: cardTop - 4, x2: cardRight + 4, y2: cardBottom + 4
+    });
+
+    var cardBadgeX = 44;
+    var cardBadgeY = 500;
+    beFillCircle(c, cardBadgeX, cardBadgeY, 10, accent, accent, 1);
+    beSetCanvasFont(c, 8, true, bg);
+    var cardBadgeStr = String(hole.index);
+    var cardBadgeW = c.TextWidth(cardBadgeStr);
+    var cardBadgeH = c.TextHeight(cardBadgeStr);
+    if (cardBadgeH < 8) { cardBadgeH = 10; }
+    c.TextOut(Math.round(cardBadgeX - cardBadgeW / 2),
+        Math.round(cardBadgeY - cardBadgeH / 2), cardBadgeStr);
+    beSetCanvasFont(c, 11, true, white);
+    var cardTitleW = c.TextWidth(holeLabel);
+    c.TextOut(62, 488, holeLabel);
+    beSetCanvasFont(c, 8, false, muted);
+    c.TextOut(62 + cardTitleW + 10, 494, hole.name);
+    beSetCanvasFont(c, 8, true, accent);
+    var cardCaption = beT("zoomCardTitle");
+    c.TextOut(cardRight - 22 - c.TextWidth(cardCaption), 494, cardCaption);
+    beStrokeLine(c, 36, 519, cardRight - 14, 519, cardBorder, 1, 0);
+
+    var tileLabels = [
+        beT("zoomParamXLabel", [xSideName]),
+        beT("zoomParamYLabel", [ySideName]),
+        beT("zoomParamDiaLabel"),
+        beT("zoomParamCenterLabel")
+    ];
+    var tileValues = [
+        beFormat(insetX, 2) + " mm",
+        beFormat(insetY, 2) + " mm",
+        beFormat(d, 2) + " mm",
+        beT("zoomCenterValue", [beFormat(hole.x, 2), beFormat(hole.y, 2)])
+    ];
+    var tileColors = [accent, green, gold, white];
+    for (var ti = 0; ti < 4; ti++) {
+        var tcol = ti % 2;
+        var trow = ti < 2 ? 0 : 1;
+        var tx = 36 + tcol * 287;
+        var ty = 530 + trow * 52;
+        var tw = 281;
+        var th = 44;
+        beFillRoundShape(c, tx, ty, tx + tw, ty + th, 6, true, tileBg);
+        beStrokeRoundShape(c, tx, ty, tx + tw, ty + th, 6, true, tileBorder, 1);
+        beSetCanvasFont(c, 8, false, muted);
+        c.TextOut(tx + 12, ty + 5, tileLabels[ti]);
+        beSetCanvasFont(c, 10, true, tileColors[ti]);
+        c.TextOut(tx + 12, ty + 20, tileValues[ti]);
+    }
+    beSetCanvasFont(c, 8, false, muted);
+    c.TextOut(40, 636, beT("zoomRailInfo", [ownRailName, beFormat(ownRailWidth, 2)]));
+
+    // Viewport border and zoom footer.
+    beStrokeRect(c, vpLeft, vpTop, vpRight, vpBottom, cardBorder, 1, 0);
+    beSetCanvasFont(c, 8, false, muted);
+    c.TextOut(22, Hpx - 27, beT("zoomFooter", [beFormat(factor, 1), beFormat(scale, 2)]));
+
 }
 
 function beFillRoundShape(canvas, x1, y1, x2, y2, radius, rounded, color) {
@@ -2160,6 +2674,103 @@ function BoardEdgeCloseClick(Sender) {
         frmBoardEdge.Close();
     } catch (e) {
         beTrace("BoardEdgeCloseClick: " + e.message);
+    }
+}
+
+/*
+ * Preview interaction handlers (wired in the DFM to imgPreview).
+ *
+ * OnMouseMove remembers the cursor position and highlights the mark under
+ * the pointer so the table rows / numbered badges / marks read as clickable.
+ * OnClick toggles the local zoom: in the global view a click on any mark
+ * zooms into it; in the zoomed view a click on the parameter card or the
+ * selected mark keeps the zoom, while any other click restores the overview.
+ */
+function BoardEdgePreviewMouseDown(Sender, Button, Shift, X, Y) {
+    // Remember the click position even if no MouseMove preceded this press
+    // (for example when the dialog opens with the pointer already over the
+    // preview). OnClick then uses these coordinates.
+    try {
+        var mx = Number(X);
+        var my = Number(Y);
+        if (isFinite(mx) && isFinite(my)) {
+            beState.mouseX = mx;
+            beState.mouseY = my;
+        }
+    } catch (e) {
+        beTrace("BoardEdgePreviewMouseDown: " + e.message);
+    }
+}
+
+function BoardEdgePreviewMouseMove(Sender, Shift, X, Y) {
+    try {
+        var plan = beState.plan;
+        if (plan === null || plan === undefined) {
+            return;
+        }
+        var mx = Number(X);
+        var my = Number(Y);
+        if (!isFinite(mx) || !isFinite(my)) {
+            return;
+        }
+        beState.mouseX = mx;
+        beState.mouseY = my;
+        var hit = beHitTestPreview(mx, my);
+        var hover = (hit !== null && hit.kind === "hole") ? hit.key : "";
+        try {
+            // VCL crHandPoint = -21, crDefault = 0.
+            frmBoardEdge.imgPreview.Cursor = (hit !== null && hit.kind === "hole") ? -21 : 0;
+        } catch (cursorError) {
+        }
+        if (beState.viewMode === "global" && hover !== beState.hoverKey) {
+            beState.hoverKey = hover;
+            beDrawPreview(plan);
+        }
+    } catch (e) {
+        beTrace("BoardEdgePreviewMouseMove: " + e.message);
+    }
+}
+
+function BoardEdgePreviewClick(Sender) {
+    try {
+        var plan = beState.plan;
+        if (plan === null || plan === undefined) {
+            return;
+        }
+        if (beState.mouseX === null || beState.mouseY === null) {
+            return;
+        }
+        var hit = beHitTestPreview(beState.mouseX, beState.mouseY);
+        if (beState.viewMode === "zoom") {
+            if (hit !== null && hit.kind === "hole") {
+                if (hit.key !== beState.focusHoleKey) {
+                    beState.focusHoleKey = hit.key;
+                    beState.hoverKey = "";
+                    beDrawPreview(plan);
+                }
+                return;
+            }
+            if (hit !== null && hit.kind === "card") {
+                return;
+            }
+            // Anything else (including the "back" areas around the zoomed
+            // mark and the parameter card) restores the global preview.
+            beState.focusHoleKey = "";
+            beState.hoverKey = "";
+            beDrawPreview(plan);
+            return;
+        }
+        if (hit !== null && hit.kind === "hole") {
+            beState.focusHoleKey = hit.key;
+            beState.hoverKey = "";
+            try {
+                frmBoardEdge.imgPreview.Cursor = -21;
+            } catch (cursorError) {
+            }
+            beDrawPreview(plan);
+        }
+    } catch (e) {
+        beTrace("BoardEdgePreviewClick: " + e.message);
     }
 }
 

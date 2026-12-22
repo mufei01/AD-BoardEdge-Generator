@@ -2,7 +2,7 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/mufei01/AD-BoardEdge-Generator?color=0d7464&label=release)](https://github.com/mufei01/AD-BoardEdge-Generator/releases/latest)
 [![Altium Designer](https://img.shields.io/badge/Altium%20Designer-16%2B-orange)](https://www.altium.com/)
-[![Tests](https://img.shields.io/badge/tests-28%20core%20%2B%206%20language-brightgreen)](docs/VERIFICATION.md)
+[![Tests](https://img.shields.io/badge/tests-44%20passing-brightgreen)](docs/VERIFICATION.md)
 
 [项目介绍](PROJECT_INTRO.md) · [English manual](README_EN.md) · [完整手册](docs/MANUAL.md) · [更新日志](CHANGELOG.md) · [Releases](https://github.com/mufei01/AD-BoardEdge-Generator/releases)
 
@@ -17,13 +17,14 @@
 - **真实圆角外框**：AD 的 BoardOutline 使用真实圆弧。
 - **可掰断边界线**：Mechanical 1 和 Keep-Out 两层绘制完整外框与工艺边内边界。
 - **实时预览**：框外标外框长 / 宽，框内标板内长 / 宽；定位点用编号 1–8 标记，下方参数表列出各孔的 X / Y 内边距，避免文字遮挡。
+- **点击定位点局部放大**：点击下方表格任一行、图中的编号或定位点，预览切换为该点的局部放大图，标出 X / Y 内边距并显示外径、中心坐标、所在工艺边及边宽等参数；点击放大区域以外（或参数卡外）任意位置即恢复全局预览。放大期间修改左侧参数，标注实时联动。
 - **中英文切换**：界面、预览标注和校验提示均可一键切换。
 - **重复生成**：再次生成自动替换上次的 `BE_TOOL_*` 定位点和带标记的边线，不会越积越多；每个板子记住上次参数。
 - **参数校验**：孔超出外框、孔与孔重叠、孔径大于边宽等会报错；孔移出所属工艺边等情况给出黄色提示。
 
 ## 下载与使用
 
-从 [Releases](https://github.com/mufei01/AD-BoardEdge-Generator/releases/latest) 下载 `AD-BoardEdge-Generator-v1.5.1.zip`，或克隆本仓库。
+从 [Releases](https://github.com/mufei01/AD-BoardEdge-Generator/releases/latest) 下载 `AD-BoardEdge-Generator-v1.6.0.zip`，或克隆本仓库。
 
 首次打开插件时默认：**中文**界面、**上下模式**、板内 110 × 60 mm、圆角 R2、定位点外径 2 mm、上/下边宽 6 mm、左/右边宽 6 mm；16 个内边距默认为
 上边 5 / 3.5（左孔、右孔相同）、下边左孔 15 / 3.5、下边右孔 5 / 3.5、左边 3.5 / 5、右边 3.5 / 5、右下孔 3.5 / 15（X / Y）。
@@ -46,10 +47,10 @@
 - [docs/MANUAL.md](docs/MANUAL.md) — 完整参数、坐标公式、校验规则与开发说明
 - [README_EN.md](README_EN.md) — English manual
 - [PROJECT_INTRO.md](PROJECT_INTRO.md) — 简短项目介绍
-- [CHANGELOG.md](CHANGELOG.md) · [docs/VERIFICATION.md](docs/VERIFICATION.md) · [docs/RELEASE_NOTES_v1.5.1.md](docs/RELEASE_NOTES_v1.5.1.md)
+- [CHANGELOG.md](CHANGELOG.md) · [docs/VERIFICATION.md](docs/VERIFICATION.md) · [docs/RELEASE_NOTES_v1.6.0.md](docs/RELEASE_NOTES_v1.6.0.md)
 
 ## 兼容性
 
-目标版本 **Altium Designer 16+**；v1.3 已在 AD21.2.0.30 实机验证，v1.4 / v1.5.x 的新界面与尺寸语义由 Node 自动化测试和离线预览 mock 覆盖，尚未实机复测。
+目标版本 **Altium Designer 16+**；v1.3 已在 AD21.2.0.30 实机验证，v1.4–v1.6 的新界面、尺寸语义与点击放大交互由 Node 自动化测试和离线 VCL mock 覆盖，尚未实机复测。
 
-当前版本 **1.5.1**。
+当前版本 **1.6.0**。

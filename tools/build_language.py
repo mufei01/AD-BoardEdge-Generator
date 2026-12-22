@@ -92,6 +92,21 @@ EN = {
     "railWidthLR": "L/R rail {1} mm",
     "holeDiaCallout": "Mark \u00d8{1} mm",
     "previewHoleLegend": "Yellow ring / purple opening / red copper dot = positioning mark (no drill)",
+    "insetTableHint": "Click a row or badge to zoom in",
+    "zoomBadge": "ZOOM  \u00b7  MARK {1} / {2}",
+    "zoomHint": "Click anywhere outside the zoomed mark to return to the global preview.",
+    "zoomHint2": "X = mark center to nearest left/right outer edge    |    Y = mark center to nearest top/bottom outer edge",
+    "zoomInfo": "ZOOM \u00d7{1}    |    {2}    |    OUTER {3} \u00d7 {4} mm",
+    "zoomDimX": "X inset {1} mm",
+    "zoomDimY": "Y inset {1} mm",
+    "zoomCardTitle": "MARK PARAMETERS",
+    "zoomParamXLabel": "X inset  \u00b7  to {1} edge",
+    "zoomParamYLabel": "Y inset  \u00b7  to {1} edge",
+    "zoomParamDiaLabel": "Mark outer diameter",
+    "zoomParamCenterLabel": "Center (origin: bottom-left)",
+    "zoomCenterValue": "X {1}    Y {2} mm",
+    "zoomRailInfo": "Process rail: {1}    |    rail width {2} mm",
+    "zoomFooter": "Live zoom \u00d7{1}  \u00b7  {2} px/mm  \u00b7  changes on the left update this view instantly",
 }
 
 ZH = {
@@ -175,6 +190,21 @@ ZH = {
     "railWidthLR": "\u5de6/\u53f3\u8fb9\u5bbd {1} mm",
     "holeDiaCallout": "定位点 Ø{1} mm",
     "previewHoleLegend": "黄环 / 紫区 / 红点 = 定位点（不钻孔）",
+    "insetTableHint": "点击编号或行局部放大",
+    "zoomBadge": "局部放大  ·  定位点 {1} / {2}",
+    "zoomHint": "点击放大区域以外任意位置，恢复全局预览。",
+    "zoomHint2": "X = 定位点中心到最近左/右外框边    |    Y = 定位点中心到最近上/下外框边",
+    "zoomInfo": "放大 ×{1}    |    {2}    |    外框 {3} × {4} mm",
+    "zoomDimX": "X 内边距 {1} mm",
+    "zoomDimY": "Y 内边距 {1} mm",
+    "zoomCardTitle": "定位点参数",
+    "zoomParamXLabel": "X 内边距  ·  距{1}",
+    "zoomParamYLabel": "Y 内边距  ·  距{1}",
+    "zoomParamDiaLabel": "定位点外径",
+    "zoomParamCenterLabel": "中心坐标（左下角为原点）",
+    "zoomCenterValue": "X {1}    Y {2} mm",
+    "zoomRailInfo": "所在工艺边：{1}    |    边宽 {2} mm",
+    "zoomFooter": "局部放大 ×{1}  ·  {2} px/mm  ·  修改左侧参数即时联动",
 }
 
 CORE_ZH = r'''
